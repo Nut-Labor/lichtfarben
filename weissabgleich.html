@@ -82,19 +82,23 @@
   .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 36px; }
   .swatch { flex: 1 1 70px; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .22); background: transparent; }
   .tile-wrap:not(.has) .swatch { border-style: dashed; border-color: var(--line); }
-  /* Weiß einstellen: Foto der weißen LED + drei Regler (0–255) */
+  /* Weiß einstellen: Foto von Rot + Grün + Blau + drei Regler (weniger … mehr), ohne Zahlen */
   .ref { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 520px); gap: 18px 30px; align-items: start; }
-  .mixer { background: var(--panel); border-radius: 14px; padding: 12px 20px 16px; display: grid; gap: 2px; }
-  .ch { display: grid; grid-template-columns: 74px minmax(0, 1fr) 46px; align-items: center; gap: 12px; }
+  .mixer { background: var(--panel); border-radius: 14px; padding: 16px 20px 8px; display: grid; gap: 2px; }
+  .vgl { display: grid; grid-template-columns: 1fr 1fr; height: 58px; border-radius: 10px; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .22); margin-bottom: 10px; }
+  .vgl span { display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
+  .vgl .spot { color: var(--muted); }
+  .vgl .white { background: #fff; color: var(--ink); }
+  .ch, .legend { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .legend .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; }
   .cn { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
   .ch input[type=range] { width: 100%; height: 44px; margin: 0; }
   .ch.rot input[type=range] { accent-color: var(--rot); }
   .ch.gruen input[type=range] { accent-color: var(--gruen); }
   .ch.blau input[type=range] { accent-color: var(--blau); }
   .ch input[type=range]:disabled { opacity: .35; }
-  .val { font-size: 21px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-  .status { color: var(--muted); margin-top: 8px; }
-  .status.done { color: var(--wall); font-weight: 600; }
+  .mixer .small-btn { justify-self: end; }
   .small-btn {
     background: none; border: 0; padding: 6px 2px; color: var(--muted); font-size: 15px;
     text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
@@ -199,7 +203,7 @@
 
   <section aria-labelledby="h-weiss">
     <h2 id="h-weiss">Zuerst: Weiß einstellen</h2>
-    <p class="hint">Nur die weiße LED einschalten und die Rückwand fotografieren. Tippt auf eine helle Stelle im Foto. Dreht dann die Regler Rot, Grün und Blau jeweils bis 255. Mit dieser Einstellung werden alle weiteren Fotos angepasst.</p>
+    <p class="hint">Schaltet Rot, Grün und Blau gleichzeitig ein und fotografiert die Rückwand. Tippt auf den hellen Fleck im Foto. Verändert dann Rot, Grün und Blau mit den Reglern, bis der Fleck weiß aussieht. Diese Einstellung gilt danach für alle Fotos.</p>
     <div class="ref" id="ref"></div>
   </section>
 
@@ -211,7 +215,7 @@
 
   <section aria-labelledby="h-mix">
     <h2 id="h-mix">Gemischt</h2>
-    <p class="hint">Zwei oder drei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht.</p>
+    <p class="hint">Immer zwei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht.</p>
     <div id="mixes"></div>
   </section>
 </div>
@@ -251,7 +255,7 @@
 
   // Alles bleibt auf dem Tablet: Fotos werden nur im Browser verarbeitet und nirgends hochgeladen.
   const CROP = 640;                       // Fotos werden quadratisch auf 640 × 640 px zugeschnitten
-  const STORE = 'lichtfarben-weissabgleich-v1';   // eigener Speicher, damit sich die Versionen nicht in die Quere kommen
+  const STORE = 'lichtfarben-weiss-mischen-v1';   // eigener Speicher, damit sich die Versionen nicht in die Quere kommen
   const SLOTS = {
     rot:   { name: 'Rot',  dots: ['rot'], kind: 'chroma' },
     gruen: { name: 'Grün', dots: ['gruen'], kind: 'chroma' },
@@ -259,25 +263,25 @@
     rg:    { name: 'Rot + Grün',        parts: ['rot', 'gruen'],         dots: ['rot', 'gruen'],         kind: 'chroma' },
     rb:    { name: 'Rot + Blau',        parts: ['rot', 'blau'],          dots: ['rot', 'blau'],          kind: 'chroma' },
     gb:    { name: 'Grün + Blau',       parts: ['gruen', 'blau'],        dots: ['gruen', 'blau'],        kind: 'chroma' },
-    rgb:   { name: 'Rot + Grün + Blau', dots: ['rot', 'gruen', 'blau'], kind: 'neutral' },
-    weiss: { name: 'Weiße LED', dots: ['weiss'], kind: 'ref' },   // Bezugsweiß für alle Fotos und Weiß in der Mitte der Farbmischung
+    rgb:   { name: 'Rot + Grün + Blau', dots: ['rot', 'gruen', 'blau'], kind: 'ref' },   // Weißabgleich für alle Fotos
   };
   const BASE = ['rot', 'gruen', 'blau'];
-  // Mischungszeilen. Die Schülerinnen und Schüler mischen selbst. Das Foto der weißen LED ist das Bezugsweiß
-  // (Weißabgleich für alle Fotos) und liefert die Mitte der Farbmischung am Ende.
+  // Mischungszeilen. Das Foto von Rot + Grün + Blau wird oben aufgenommen: Dort stellen die Schülerinnen und Schüler
+  // mit drei Reglern ein, bis der Fleck weiß aussieht. Diese Einstellung gilt dann für alle Fotos.
   const ROWS = [
     { key: 'rg',  parts: ['rot', 'gruen'],         result: 'rg' },
     { key: 'rb',  parts: ['rot', 'blau'],          result: 'rb' },
     { key: 'gb',  parts: ['gruen', 'blau'],        result: 'gb' },
     { key: 'rgb', parts: ['rot', 'gruen', 'blau'], result: 'rgb' },
   ];
-  const MIX = ROWS.map((r) => r.key);
-  const REQUIRED = ['weiss', ...BASE, 'rg', 'rb', 'gb', 'rgb'];
+  const MIX = ['rg', 'rb', 'gb'];      // diese Farben benennen die Schülerinnen und Schüler selbst
+  const NAME_RGB = 'Weiß';             // Rot + Grün + Blau wird auf Weiß eingestellt
+  const REQUIRED = ['rgb', ...BASE, 'rg', 'rb', 'gb'];
 
-  // photos[id] = { orig, canvas, sx, sy, rgb, data, px, base }; base nur beim Foto der weißen LED:
-  //   Originalwerte an der markierten Stelle. ref.v = eingestellte Werte (0–255) für Rot, Grün, Blau an dieser Stelle.
-  const state = { group: '', names: {}, photos: {}, ref: { v: null, moved: false } };
-  const ui = { tiles: {}, thumbs: [], names: {}, ch: [], status: null };
+  // photos[id] = { orig, canvas, sx, sy, rgb, data, px }
+  // ref.x = Reglerstellungen für Rot, Grün, Blau (−100 … 100; Mitte 0 = Foto unverändert)
+  const state = { group: '', names: {}, photos: {}, ref: { x: [0, 0, 0] } };
+  const ui = { tiles: {}, thumbs: [], names: {}, ch: [], mixer: null, spot: null };
   let currentSlot = null;
 
   const $ = (id) => document.getElementById(id);
@@ -307,7 +311,7 @@
     const tile = el('div', { class: 'tile' });
     const canvas = el('canvas', { width: CROP, height: CROP, role: 'img', 'aria-label': `Foto ${s.name}` });
     const ring = el('div', { class: 'ring' });
-    const captioned = BASE.includes(id) || id === 'weiss';
+    const captioned = BASE.includes(id) || id === 'rgb';
     const take = el('button', { type: 'button', class: 'take', 'aria-label': `${s.name}: Foto aufnehmen` },
       camIcon(),
       captioned ? null : el('span', { class: 'take-name' }, dots(s.dots), document.createTextNode(s.name)),
@@ -326,20 +330,25 @@
     return wrap;
   }
 
-  // Drei Regler 0–255: gewünschter Wert für Rot, Grün und Blau an der markierten Stelle des Fotos der weißen LED
+  // Drei Regler (weniger … mehr) für Rot, Grün und Blau, darüber die Farbe am Kreis neben reinem Weiß
   function makeMixer() {
     const box = el('div', { class: 'mixer' });
+    ui.spot = el('span', { class: 'spot', text: 'am Kreis' });
+    box.append(el('div', { class: 'vgl', 'aria-hidden': 'true' }, ui.spot, el('span', { class: 'white', text: 'Weiß' })));
+    box.append(el('div', { class: 'legend', 'aria-hidden': 'true' }, el('span'),
+      el('span', { class: 'scale' }, el('span', { text: 'weniger' }), el('span', { text: 'mehr' }))));
     [['rot', 'Rot'], ['gruen', 'Grün'], ['blau', 'Blau']].forEach(([cls, name], k) => {
-      const input = el('input', { type: 'range', min: '0', max: '255', step: '1', value: '0', 'aria-label': name });
-      const out = el('span', { class: 'val', 'aria-hidden': 'true', text: '–' });
+      const input = el('input', { type: 'range', min: '-100', max: '100', step: '1', value: '0', 'aria-label': name });
       input.addEventListener('input', () => slide(k, parseInt(input.value, 10), false));
       input.addEventListener('change', () => slide(k, parseInt(input.value, 10), true));
       box.append(el('label', { class: 'ch ' + cls },
-        el('span', { class: 'cn' }, el('span', { class: 'dot ' + cls, 'aria-hidden': 'true' }), document.createTextNode(name)), input, out));
-      ui.ch.push({ input, out });
+        el('span', { class: 'cn' }, el('span', { class: 'dot ' + cls, 'aria-hidden': 'true' }), document.createTextNode(name)), input));
+      ui.ch.push({ input });
     });
-    ui.status = el('p', { class: 'status', 'aria-live': 'polite' });
-    box.append(ui.status);
+    const back = el('button', { type: 'button', class: 'small-btn', text: 'Regler zurücksetzen' });
+    back.addEventListener('click', resetSliders);
+    box.append(back);
+    ui.mixer = box;
     return box;
   }
 
@@ -353,12 +362,13 @@
   }
 
   function build() {
-    $('ref').append(makeTile('weiss'), makeMixer());
+    $('ref').append(makeTile('rgb'), makeMixer());
     const basis = $('basis');
     for (const id of BASE) basis.append(makeTile(id));
 
     const mixes = $('mixes');
     for (const row of ROWS) {
+      if (row.key === 'rgb') continue;   // Rot + Grün + Blau steht oben beim Weiß-Einstellen
       const id = row.key;
       const terms = el('div', { class: 'terms', 'aria-label': row.parts.map((p) => SLOTS[p].name).join(' + ') });
       row.parts.forEach((p, i) => {
@@ -470,20 +480,16 @@
     return n ? [r / n, g / n, b / n].map(Math.round) : [128, 128, 128];
   }
 
-  // Weißabgleich: Die drei Regler legen fest, welche Werte (0–255) Rot, Grün und Blau an der markierten Stelle
-  // des Fotos der weißen LED haben sollen. Daraus ergibt sich für jede Farbe ein Faktor, mit dem alle Fotos gleich
-  // umgerechnet werden. Gerechnet wird mit der Lichtmenge (linear), danach zurück in 0–255-Werte. Würde ein Bildpunkt
+  // Weißabgleich: Jeder Regler ergibt einen Faktor für Rot, Grün bzw. Blau (Mitte = 1, ganz links = 1/8, ganz rechts = 8).
+  // Eingestellt wird am Foto von Rot + Grün + Blau, bis der Fleck weiß aussieht; mit denselben Faktoren werden alle
+  // Fotos umgerechnet. Gerechnet wird mit der Lichtmenge (linear), danach zurück in 0–255-Werte. Würde ein Bildpunkt
   // dabei über 255 kommen, werden seine drei Anteile gemeinsam zurückgenommen – so bleibt sein Farbton erhalten.
   const TO_LIN = new Float32Array(256);
   for (let v = 0; v < 256; v++) { const c = v / 255; TO_LIN[v] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
   const NL = 4096, TO_SRGB = new Uint8ClampedArray(NL + 1);
   for (let i = 0; i <= NL; i++) { const l = i / NL; TO_SRGB[i] = Math.round((l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055) * 255); }
-  let gains = [1, 1, 1];   // Faktoren für Rot, Grün, Blau (aus dem Bezugsweiß)
-  function computeGains() {
-    const p = state.photos.weiss, v = state.ref.v;
-    if (!p || !v) return [1, 1, 1];
-    return [0, 1, 2].map((k) => Math.min(32, TO_LIN[v[k]] / Math.max(TO_LIN[p.base[k]], 1e-4)));
-  }
+  let gains = [1, 1, 1];   // Faktoren für Rot, Grün, Blau
+  const computeGains = () => state.ref.x.map((x) => Math.pow(2, 3 * x / 100));
   function applyGains(p) {
     const ctx = ctx2d(p.canvas);
     const [gr, gg, gb] = gains;
@@ -501,7 +507,7 @@
   function refresh(p) { applyGains(p); p.rgb = sample(p.canvas, p.sx, p.sy); }
 
   // Fotos nach einer Änderung des Bezugsweißes neu umrechnen – verteilt auf mehrere Bildschirmbilder,
-  // damit die Seite nicht hängt. Das Foto der weißen LED kommt immer zuerst dran.
+  // damit die Seite nicht hängt. Das Foto von Rot + Grün + Blau kommt immer zuerst dran.
   const dirty = new Set();
   let pumpId = 0;
   function markDirty(ids) {
@@ -512,7 +518,7 @@
     pumpId = 0;
     const t0 = performance.now();
     while (dirty.size) {
-      const id = dirty.has('weiss') ? 'weiss' : dirty.values().next().value;
+      const id = dirty.has('rgb') ? 'rgb' : dirty.values().next().value;
       dirty.delete(id);
       const p = state.photos[id];
       if (p) { refresh(p); renderTile(id); }
@@ -522,45 +528,39 @@
     if (dirty.size) pumpId = requestAnimationFrame(pump);
   }
 
-  // Foto übernehmen. Ein neues Foto der weißen LED stellt die Regler auf seine eigenen Werte –
-  // die Schülerinnen und Schüler drehen sie dann selbst bis 255.
-  function addPhoto(id, orig, sx, sy, data, keepRef) {
-    const p = { orig, canvas: newCanvas(), sx, sy, rgb: null, data: data || null, px: null, base: null };
+  // Foto übernehmen und gleich mit der aktuellen Reglereinstellung umrechnen
+  function addPhoto(id, orig, sx, sy, data) {
+    const p = { orig, canvas: newCanvas(), sx, sy, rgb: null, data: data || null, px: null };
     state.photos[id] = p;
-    if (id === 'weiss') {
-      p.base = sample(orig, sx, sy);
-      if (!keepRef || !state.ref.v || !state.ref.moved) state.ref = { v: p.base.slice(), moved: false };
-      gains = computeGains();
-      refresh(p); renderTile(id);
-      markDirty(Object.keys(state.photos).filter((k) => k !== 'weiss'));
-    } else {
-      refresh(p); renderTile(id); renderThumbs();
-    }
-    renderProgress(); renderMixer();
+    refresh(p); renderTile(id); renderThumbs(); renderProgress(); renderMixer();
   }
 
   function setPhoto(id, canvas, pt, persist) {
     const [sx, sy] = pt || autoPoint(canvas, SLOTS[id].kind);
-    addPhoto(id, canvas, sx, sy, null, false);
+    addPhoto(id, canvas, sx, sy, null);
     if (persist) save();
   }
 
-  // Regler bewegt: das Foto der weißen LED sofort neu rechnen, die anderen Fotos beim Loslassen
+  // Regler bewegt: das Foto von Rot + Grün + Blau sofort neu rechnen, die anderen Fotos beim Loslassen
   let commitTimer = 0;
   function slide(k, value, commit) {
-    if (!state.photos.weiss || !state.ref.v) return;
-    state.ref.v[k] = Math.max(0, Math.min(255, value | 0));
-    state.ref.moved = true;
+    if (!state.photos.rgb) return;
+    state.ref.x[k] = Math.max(-100, Math.min(100, value | 0));
     gains = computeGains();
-    ui.ch[k].out.textContent = String(state.ref.v[k]);
     clearTimeout(commitTimer);
     if (commit) commitAll();
-    else { markDirty(['weiss']); commitTimer = setTimeout(commitAll, 600); }
+    else { markDirty(['rgb']); commitTimer = setTimeout(commitAll, 600); }
   }
   function commitAll() {
     clearTimeout(commitTimer);
     markDirty(Object.keys(state.photos));
     save();
+  }
+  function resetSliders() {
+    state.ref.x = [0, 0, 0];
+    gains = computeGains();
+    renderMixer();
+    commitAll();
   }
 
   function setPoint(id, ev) {
@@ -569,18 +569,9 @@
     const r = ev.currentTarget.getBoundingClientRect();
     p.sx = Math.min(0.96, Math.max(0.04, (ev.clientX - r.left) / r.width));
     p.sy = Math.min(0.96, Math.max(0.04, (ev.clientY - r.top) / r.height));
-    if (id === 'weiss') {
-      // neue Bezugsstelle: Faktoren neu bestimmen, alle Fotos neu umrechnen.
-      // Wurden die Regler noch nicht bewegt, zeigen sie die Werte der neuen Stelle.
-      p.base = sample(p.orig, p.sx, p.sy);
-      if (!state.ref.moved) state.ref.v = p.base.slice();
-      gains = computeGains();
-      renderTile(id);
-      markDirty(Object.keys(state.photos));
-    } else {
-      p.rgb = sample(p.canvas, p.sx, p.sy);
-      renderTile(id); renderThumbs();
-    }
+    p.rgb = sample(p.canvas, p.sx, p.sy);
+    renderTile(id); renderThumbs();
+    if (id === 'rgb') renderMixer();
     save();
   }
 
@@ -602,21 +593,15 @@
   }
 
   function renderMixer() {
-    const v = state.photos.weiss ? state.ref.v : null;
+    const p = state.photos.rgb;
     ui.ch.forEach((c, k) => {
-      c.input.disabled = !v;
-      const val = v ? String(v[k]) : '0';
+      c.input.disabled = !p;
+      const val = String(state.ref.x[k]);
       if (c.input.value !== val) c.input.value = val;
-      c.out.textContent = v ? String(v[k]) : '–';
     });
-    let txt = 'Zuerst das Foto mit der weißen LED aufnehmen.', done = false;
-    if (v) {
-      const open = ['Rot', 'Grün', 'Blau'].filter((n, k) => v[k] < 255);
-      done = !open.length;
-      txt = done ? 'Weiß ist eingestellt. Alle Fotos werden daran angepasst.' : 'Noch nicht bei 255: ' + open.join(', ') + '.';
-    }
-    if (ui.status.textContent !== txt) ui.status.textContent = txt;
-    ui.status.classList.toggle('done', done);
+    const col = p && p.rgb;
+    ui.spot.style.background = col ? rgbCss(col) : 'transparent';
+    ui.spot.style.color = col ? (lum(col) > 0.5 ? '#1b1d21' : '#ffffff') : '';
   }
 
   function renderThumbs() {
@@ -674,8 +659,10 @@
       ui.names[id].value = state.names[id];
     }
     const r = data.ref;
-    if (r && Array.isArray(r.v) && r.v.length === 3) {
-      state.ref = { v: r.v.map((x) => Math.max(0, Math.min(255, x | 0))), moved: !!r.moved };
+    if (r && Array.isArray(r.x) && r.x.length === 3) {
+      state.ref = { x: r.x.map((x) => Math.max(-100, Math.min(100, x | 0))) };
+      gains = computeGains();
+      renderMixer();
     }
     for (const [id, p] of Object.entries(data.photos || {})) {
       if (!SLOTS[id] || !p || !p.img) continue;
@@ -683,14 +670,14 @@
       img.onload = () => {
         const c = newCanvas();
         ctx2d(c).drawImage(img, 0, 0, CROP, CROP);
-        addPhoto(id, c, p.sx, p.sy, p.img, true);
+        addPhoto(id, c, p.sx, p.sy, p.img);
       };
       img.src = p.img;
     }
   }
   function resetAll() {
     if (!window.confirm('Alle Fotos und Eingaben löschen?')) return;
-    state.group = ''; state.names = {}; state.photos = {}; state.ref = { v: null, moved: false };
+    state.group = ''; state.names = {}; state.photos = {}; state.ref = { x: [0, 0, 0] };
     gains = [1, 1, 1]; dirty.clear(); clearTimeout(commitTimer);
     try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
     $('group').value = '';
@@ -770,9 +757,9 @@
     const W = 1600, P = 80, T = 230, O = 92;
     const ROW = T + 14 + 26 + 72 + 34;
     const HEAD = 250;
-    const hasWhite = !!state.photos.weiss;
-    const VENN = 880;
-    const H = HEAD + ROWS.length * ROW + (hasWhite ? ROW : 0) + VENN;
+    const moved = state.ref.x.some((x) => x !== 0);   // wurde Weiß eingestellt?
+    const VENN = 880 + (moved ? 40 : 0);
+    const H = HEAD + ROWS.length * ROW + VENN;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
@@ -800,18 +787,7 @@
         ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(400, 78);
         ctx.fillText(i < n - 1 ? '+' : '=', x + T + O / 2, y + T / 2 + 27);
       });
-      drawTile(ctx, row.result, xRes, y, T, state.names[row.key] || '?', true);
-      y += ROW;
-    }
-    if (hasWhite) {
-      ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.font = font(500, 32);
-      ctx.fillText('Zum Vergleich: nur die weiße LED', xRes - 40, y + T / 2 - 8);
-      const v = state.ref.v;
-      if (v) {
-        ctx.font = font(500, 27);
-        ctx.fillText(`Weiß eingestellt auf Rot ${v[0]}, Grün ${v[1]}, Blau ${v[2]}`, xRes - 40, y + T / 2 + 34);
-      }
-      drawTile(ctx, 'weiss', xRes, y, T, 'Weiß (LED)', false);
+      drawTile(ctx, row.result, xRes, y, T, row.key === 'rgb' ? NAME_RGB : (state.names[row.key] || '?'), true);
       y += ROW;
     }
 
@@ -820,9 +796,9 @@
     ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 44);
     ctx.fillText('Eure additive Farbmischung', P, y + 62);
     ctx.font = font(500, 28); ctx.fillStyle = MUTED;
-    ctx.fillText(hasWhite ? 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos, die Mitte das Licht der weißen LED.'
-                          : 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos.', P, y + 106);
-    drawVenn(ctx, W / 2, y + 150 + 330);
+    ctx.fillText('Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos.', P, y + 106);
+    if (moved) ctx.fillText('Alle Fotos sind so eingestellt, dass Rot + Grün + Blau weiß aussieht.', P, y + 144);
+    drawVenn(ctx, W / 2, y + 150 + 330 + (moved ? 40 : 0));
     return c;
   }
 
@@ -831,9 +807,9 @@
     const C = [[cx - d / 2, cy - h / 3], [cx + d / 2, cy - h / 3], [cx, cy + 2 * h / 3]];   // rot, grün, blau
     const x0 = Math.floor(cx - d / 2 - r - 2), y0 = Math.floor(cy - h / 3 - r - 2);
     const w = Math.ceil(d + 2 * r + 4), hh = Math.ceil(h + 2 * r + 4);
-    // Mitte: Weiß der weißen LED (eindeutiger als das gemischte Weiß); ohne dieses Foto das gemischte Weiß
-    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: state.photos.weiss ? 'weiss' : 'rgb' };
-    const nameKey = { 3: 'rg', 5: 'rb', 6: 'gb', 7: 'rgb' };
+    // Mitte: das eingestellte Weiß aus Rot + Grün + Blau
+    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: 'rgb' };
+    const nameKey = { 3: 'rg', 5: 'rb', 6: 'gb' };
     const col = {}, sum = {};
     for (const [k, id] of Object.entries(regionId)) {
       const p = state.photos[id];
@@ -859,7 +835,7 @@
     ctx.lineWidth = 3; ctx.strokeStyle = INK;
     for (const [a, b] of C) { ctx.beginPath(); ctx.arc(a, b, r, 0, Math.PI * 2); ctx.stroke(); }
 
-    const label = (k) => (nameKey[k] ? (state.names[nameKey[k]] || '?') : SLOTS[regionId[k]].name);
+    const label = (k) => (k === '7' ? NAME_RGB : nameKey[k] ? (state.names[nameKey[k]] || '?') : SLOTS[regionId[k]].name);
     ctx.textAlign = 'center';
     for (const k of Object.keys(regionId)) {
       const [sx, sy, n] = sum[k];
