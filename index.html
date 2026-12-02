@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lichtfarben">
+<meta name="theme-color" content="#1b1d21">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Lichtfarben mischen</title>
+<style>
+  :root {
+    --box: #1b1d21;          /* Innenraum des Guckkastens */
+    --panel: #24272d;
+    --line: #3d424b;
+    --muted: #a0a7b2;
+    --wall: #f3f3ef;         /* weiße Rückwand */
+    --ink: #1b1d21;
+    --rot: #ff3b30;
+    --gruen: #34c759;
+    --blau: #4d7cff;
+    --font: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--box);
+    color: var(--wall);
+    font: 17px/1.45 var(--font);
+    padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--wall); outline-offset: 3px; }
+  p { margin: 0; }
+
+  /* Kopf: drei Lichtkreise, vom Browser additiv gemischt */
+  .head { display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; margin: 10px 0 30px; }
+  .mark { position: relative; width: 104px; height: 98px; isolation: isolate; grid-row: span 2; }
+  .mark i { position: absolute; width: 62px; height: 62px; border-radius: 50%; mix-blend-mode: screen; }
+  .mark .r { background: #ff0000; left: 6px;  top: 2px;  animation: in-r .9s ease-out both; }
+  .mark .g { background: #00ff00; left: 36px; top: 2px;  animation: in-g .9s ease-out both; }
+  .mark .b { background: #0000ff; left: 21px; top: 28px; animation: in-b .9s ease-out both; }
+  @keyframes in-r { from { transform: translate(-16px, -10px); } }
+  @keyframes in-g { from { transform: translate(16px, -10px); } }
+  @keyframes in-b { from { transform: translate(0, 18px); } }
+  @media (prefers-reduced-motion: reduce) { .mark i { animation: none; } }
+  h1 { font-size: 40px; line-height: 1.08; font-weight: 600; letter-spacing: -0.01em; margin: 0; align-self: end; }
+  .lead { color: var(--muted); max-width: 58ch; align-self: start; }
+
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 34px; }
+  .group label { font-weight: 600; }
+  input[type=text] {
+    background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 11px 14px; min-width: 0; font-size: 17px;
+  }
+  input[type=text]::placeholder { color: #7d8490; }
+  input[type=text]:focus { border-color: var(--wall); outline: none; }
+  .group input { flex: 1 1 260px; max-width: 420px; }
+
+  section { margin: 0 0 40px; }
+  h2 { font-size: 23px; line-height: 1.2; font-weight: 600; margin: 0 0 4px; }
+  .hint { color: var(--muted); margin-bottom: 18px; max-width: 62ch; }
+
+  /* Fotokacheln */
+  .basis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .tile-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tile { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .tile canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+  .tile .ring {
+    position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .6), inset 0 0 0 2px rgba(0, 0, 0, .35);
+    pointer-events: none;
+  }
+  .take {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; border: 2px dashed var(--line); border-radius: 14px; padding: 10px; text-align: center;
+  }
+  .take:active { background: #2a2e35; }
+  .take .cam { width: 34px; height: 34px; opacity: .85; }
+  .take-name { font-weight: 600; font-size: 19px; display: inline-flex; align-items: center; gap: 8px; }
+  .take-cta { color: var(--muted); font-size: 15px; }
+  .tile.filled .take { display: none; }
+  .tile:not(.filled) canvas, .tile:not(.filled) .ring { visibility: hidden; }
+
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 36px; }
+  .swatch { flex: 1 1 70px; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .22); background: transparent; }
+  .tile-wrap:not(.has) .swatch { border-style: dashed; border-color: var(--line); }
+  .small-btn {
+    background: none; border: 0; padding: 6px 2px; color: var(--muted); font-size: 15px;
+    text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+  }
+  .tile-cap { font-weight: 600; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .dot.rot { background: var(--rot); }
+  .dot.gruen { background: var(--gruen); }
+  .dot.blau { background: var(--blau); }
+  .dot.weiss { background: #fff; box-shadow: inset 0 0 0 1.5px #8b919b; }
+  .dots { display: inline-flex; gap: 3px; }
+
+  /* Gleichungen: Foto + Foto = Foto */
+  .eq {
+    display: grid; grid-template-columns: auto minmax(150px, 220px) minmax(170px, 1fr);
+    grid-template-areas: "terms result farbe"; align-items: center; gap: 14px 20px;
+    padding: 18px 0; border-top: 1px solid #2c3037;
+  }
+  .eq:first-of-type { border-top: 0; padding-top: 4px; }
+  .terms { grid-area: terms; display: flex; align-items: center; gap: 8px; }
+  .result { grid-area: result; }
+  .farbe { grid-area: farbe; display: flex; flex-direction: column; gap: 6px; }
+  .farbe label { font-weight: 600; }
+  .farbe input { width: 100%; max-width: 320px; }
+  .op { font-size: 40px; font-weight: 300; color: var(--muted); width: 26px; text-align: center; line-height: 1; }
+  .thumb { width: 78px; display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .thumb canvas, .thumb .ph { width: 78px; height: 78px; border-radius: 10px; display: block; }
+  .thumb .ph { border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; }
+  .thumb .mini { width: 78px; height: 10px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .2); }
+  .thumb span.n { font-size: 14px; color: var(--muted); }
+  .cmp { color: var(--muted); max-width: 22ch; text-align: right; }
+  .note { color: var(--muted); max-width: 32ch; }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .mark { width: 84px; height: 80px; transform: scale(.82); transform-origin: left center; }
+    .basis { gap: 10px; }
+    .eq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "terms terms" "result farbe"; }
+    .farbe input { max-width: none; }
+    .cmp { text-align: left; max-width: none; }
+    .take-cta { font-size: 13px; }
+  }
+
+  /* Leiste unten */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 12px max(18px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    background: rgba(27, 29, 33, .94); border-top: 1px solid #2c3037;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; }
+  .progress { color: var(--muted); margin-right: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress .ps { display: none; }
+  .primary {
+    background: var(--wall); color: var(--ink); border: 0; border-radius: 999px;
+    padding: 13px 26px; font-weight: 600; font-size: 18px;
+  }
+  .primary:active { transform: translateY(1px); }
+  .secondary { background: transparent; color: var(--wall); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 22px; font-weight: 600; }
+  .quiet { background: none; border: 0; color: var(--muted); padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Ergebnis */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(12, 13, 15, .86); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto;
+    padding: max(18px, env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet[hidden] { display: none; }
+  .sheet-inner { background: var(--box); border: 1px solid #30343c; border-radius: 18px; width: min(760px, 100%); padding: 20px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .sheet img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+  .sheet-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 10px; }
+  .warn { background: #3a2f17; color: #ffd98a; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .small { color: var(--muted); font-size: 15px; }
+  .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+    background: #3a2f17; color: #ffd98a; padding: 10px 16px; border-radius: 10px; max-width: 90vw; }
+  .toast[hidden] { display: none; }
+
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* schmale Handys: muss nach den Grundregeln der Leiste stehen */
+  @media (max-width: 480px) {
+    .bar .wrap { gap: 8px; }
+    .progress { font-size: 14px; }
+    .progress .pl { display: none; }
+    .progress .ps { display: inline; }
+    .bar .quiet { font-size: 14px; padding: 10px 2px; }
+    .primary { padding: 11px 16px; font-size: 17px; }
+    .bar button { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="mark" aria-hidden="true"><i class="r"></i><i class="g"></i><i class="b"></i></div>
+    <h1>Lichtfarben mischen</h1>
+    <p class="lead">Schaltet im Guckkasten die LEDs ein und fotografiert jedes Mal die weiße Rückwand. Zum Schluss erstellt ihr daraus ein Bild.</p>
+  </header>
+
+  <div class="group">
+    <label for="group">Gruppe</label>
+    <input type="text" id="group" placeholder="Namen oder Gruppennummer" autocomplete="off" maxlength="40">
+  </div>
+
+  <section aria-labelledby="h-basis">
+    <h2 id="h-basis">Die drei Lichtfarben</h2>
+    <p class="hint">Immer nur eine LED einschalten. Tippt danach auf das Foto, um die Stelle für das Farbfeld zu wählen.</p>
+    <div class="basis" id="basis"></div>
+  </section>
+
+  <section aria-labelledby="h-mix">
+    <h2 id="h-mix">Gemischt</h2>
+    <p class="hint">Zwei oder drei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht.</p>
+    <div id="mixes"></div>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <p class="progress" id="progress" aria-live="polite"></p>
+    <button type="button" class="quiet" id="reset">Neu beginnen</button>
+    <button type="button" class="primary" id="make">Bild erstellen</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="sheet-h">Euer Bild</h2>
+      <button type="button" class="quiet" id="close">Schließen</button>
+    </div>
+    <p class="warn" id="missing" hidden></p>
+    <img id="preview" alt="Gegenüberstellung eurer Fotos und Farbfelder">
+    <div class="sheet-actions">
+      <button type="button" class="primary" id="share" hidden>In Fotos sichern oder teilen</button>
+      <button type="button" class="secondary" id="download">Herunterladen</button>
+    </div>
+    <p class="small">Klappt das Sichern nicht? Haltet das Bild lange gedrückt und wählt „Zu Fotos hinzufügen“.</p>
+  </div>
+</div>
+
+<p class="toast" id="toast" hidden role="status"></p>
+
+<input type="file" id="cam" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input type="file" id="lib" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
+
+<script>
+(() => {
+  'use strict';
+
+  // Alles bleibt auf dem Tablet: Fotos werden nur im Browser verarbeitet und nirgends hochgeladen.
+  const CROP = 640;                       // Fotos werden quadratisch auf 640 × 640 px zugeschnitten
+  const STORE = 'lichtfarben-mischen-v1';
+  const SLOTS = {
+    rot:   { name: 'Rot',  dots: ['rot'], kind: 'chroma' },
+    gruen: { name: 'Grün', dots: ['gruen'], kind: 'chroma' },
+    blau:  { name: 'Blau', dots: ['blau'], kind: 'chroma' },
+    rg:    { name: 'Rot + Grün',        parts: ['rot', 'gruen'],         dots: ['rot', 'gruen'],         kind: 'chroma' },
+    rb:    { name: 'Rot + Blau',        parts: ['rot', 'blau'],          dots: ['rot', 'blau'],          kind: 'chroma' },
+    gb:    { name: 'Grün + Blau',       parts: ['gruen', 'blau'],        dots: ['gruen', 'blau'],        kind: 'chroma' },
+    rgb:   { name: 'Rot + Grün + Blau', parts: ['rot', 'gruen', 'blau'], dots: ['rot', 'gruen', 'blau'], kind: 'neutral' },
+    weiss: { name: 'Weiß', dots: ['weiss'], kind: 'neutral' },
+  };
+  const BASE = ['rot', 'gruen', 'blau'];
+  const MIX = ['rg', 'rb', 'gb', 'rgb'];
+  const REQUIRED = [...BASE, ...MIX];
+
+  const state = { group: '', names: {}, photos: {} };   // photos[id] = { canvas, sx, sy, rgb, data }
+  const ui = { tiles: {}, thumbs: [], names: {} };
+  let currentSlot = null;
+
+  const $ = (id) => document.getElementById(id);
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k) e.append(k);
+    return e;
+  }
+  const dots = (list) => el('span', { class: 'dots', 'aria-hidden': 'true' }, ...list.map((d) => el('span', { class: 'dot ' + d })));
+  const rgbCss = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  const camIcon = () => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'cam'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 7.5h3l1.6-2.2h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+    return s;
+  };
+
+  /* ---------- Kacheln ---------- */
+  function makeTile(id) {
+    const s = SLOTS[id];
+    const wrap = el('div', { class: 'tile-wrap', 'data-slot': id });
+    const tile = el('div', { class: 'tile' });
+    const canvas = el('canvas', { width: CROP, height: CROP, role: 'img', 'aria-label': `Foto ${s.name}` });
+    const ring = el('div', { class: 'ring' });
+    const captioned = BASE.includes(id) || id === 'weiss';
+    const take = el('button', { type: 'button', class: 'take', 'aria-label': `${s.name}: Foto aufnehmen` },
+      camIcon(),
+      captioned ? null : el('span', { class: 'take-name' }, dots(s.dots), document.createTextNode(s.name)),
+      el('span', { class: 'take-cta', text: 'Foto aufnehmen' }));
+    take.addEventListener('click', () => pick(id, 'cam'));
+    canvas.addEventListener('click', (ev) => setPoint(id, ev));
+    tile.append(canvas, ring, take);
+
+    const swatch = el('span', { class: 'swatch', 'aria-hidden': 'true' });
+    const btn = el('button', { type: 'button', class: 'small-btn', text: 'aus Fotos wählen' });
+    btn.addEventListener('click', () => (state.photos[id] ? pick(id, 'cam') : pick(id, 'lib')));
+    const under = el('div', { class: 'under' }, swatch, btn);
+
+    if (captioned) wrap.append(el('span', { class: 'tile-cap' }, dots(s.dots), document.createTextNode(s.name)));
+    wrap.append(tile, under);
+    ui.tiles[id] = { wrap, tile, canvas, ring, swatch, btn };
+    return wrap;
+  }
+
+  function makeThumb(id) {
+    const t = el('div', { class: 'thumb' });
+    const holder = el('div', { class: 'ph' }, dots(SLOTS[id].dots));
+    const mini = el('span', { class: 'mini', 'aria-hidden': 'true' });
+    t.append(holder, mini, el('span', { class: 'n', text: SLOTS[id].name }));
+    ui.thumbs.push({ id, t, holder, mini, canvas: null });
+    return t;
+  }
+
+  function build() {
+    const basis = $('basis');
+    for (const id of BASE) basis.append(makeTile(id));
+
+    const mixes = $('mixes');
+    for (const id of MIX) {
+      const s = SLOTS[id];
+      const terms = el('div', { class: 'terms', 'aria-label': s.name });
+      s.parts.forEach((p, i) => {
+        if (i) terms.append(el('span', { class: 'op', 'aria-hidden': 'true', text: '+' }));
+        terms.append(makeThumb(p));
+      });
+      terms.append(el('span', { class: 'op', 'aria-hidden': 'true', text: '=' }));
+      const input = el('input', { type: 'text', id: 'name-' + id, placeholder: 'Was seht ihr?', autocomplete: 'off', maxlength: '24' });
+      input.addEventListener('input', () => { state.names[id] = input.value.trim(); save(); });
+      ui.names[id] = input;
+      const farbe = el('div', { class: 'farbe' }, el('label', { for: 'name-' + id, text: 'Farbe' }), input);
+      const result = el('div', { class: 'result' }, makeTile(id));
+      mixes.append(el('div', { class: 'eq' }, terms, result, farbe));
+    }
+    // Vergleich mit der weißen LED (freiwillig)
+    const cmpTerms = el('div', { class: 'terms' }, el('p', { class: 'cmp', text: 'Zum Vergleich: nur die weiße LED' }));
+    const cmpResult = el('div', { class: 'result' }, makeTile('weiss'));
+    const cmpNote = el('div', { class: 'farbe' }, el('p', { class: 'note', text: 'Sieht das genauso aus wie Rot + Grün + Blau? Dieses Foto ist freiwillig.' }));
+    mixes.append(el('div', { class: 'eq' }, cmpTerms, cmpResult, cmpNote));
+
+    $('group').addEventListener('input', (e) => { state.group = e.target.value.trim(); save(); });
+    for (const inp of [$('cam'), $('lib')]) {
+      inp.addEventListener('change', () => {
+        const f = inp.files && inp.files[0];
+        if (f && currentSlot) loadFile(f, currentSlot);
+      });
+    }
+    $('make').addEventListener('click', makeImage);
+    $('reset').addEventListener('click', resetAll);
+    $('close').addEventListener('click', closeSheet);
+    $('download').addEventListener('click', download);
+    $('share').addEventListener('click', share);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+  }
+
+  /* ---------- Fotos laden ---------- */
+  function pick(id, source) {
+    currentSlot = id;
+    const inp = source === 'lib' ? $('lib') : $('cam');
+    inp.value = '';
+    inp.click();
+  }
+
+  function loadFile(file, id) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const c = cropSquare(img);
+      URL.revokeObjectURL(url);
+      setPhoto(id, c, null, true);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      toast('Dieses Foto lässt sich nicht öffnen. Nehmt es bitte noch einmal auf.');
+    };
+    img.src = url;
+  }
+
+  function newCanvas() {
+    const c = document.createElement('canvas');
+    c.width = c.height = CROP;
+    return c;
+  }
+  function ctx2d(c) { return c.getContext('2d', { willReadFrequently: true }); }
+
+  function cropSquare(img) {
+    const w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h);
+    const c = newCanvas();
+    ctx2d(c).drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, CROP, CROP);
+    return c;
+  }
+
+  // Startpunkt für das Farbfeld: die farbigste (bzw. bei Weiß die hellste, neutralste) Stelle
+  function autoPoint(c, kind) {
+    const G = 20, cell = CROP / G;
+    const d = ctx2d(c).getImageData(0, 0, CROP, CROP).data;
+    let best = -Infinity, bx = 0.5, by = 0.5;
+    for (let j = 1; j < G - 1; j++) {
+      for (let i = 1; i < G - 1; i++) {
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let y = j * cell; y < (j + 1) * cell; y += 4) {
+          for (let x = i * cell; x < (i + 1) * cell; x += 4) {
+            const k = ((y | 0) * CROP + (x | 0)) * 4;
+            r += d[k]; g += d[k + 1]; b += d[k + 2]; n++;
+          }
+        }
+        r /= n; g /= n; b /= n;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), chroma = mx - mn;
+        let score = kind === 'neutral' ? mx - 1.5 * chroma : chroma * (0.4 + 0.6 * mx / 255);
+        score *= 1 - 0.35 * Math.hypot((i + 0.5) / G - 0.5, (j + 0.5) / G - 0.5);
+        if (score > best) { best = score; bx = (i + 0.5) / G; by = (j + 0.5) / G; }
+      }
+    }
+    return [bx, by];
+  }
+
+  function sample(c, sx, sy) {
+    const R = Math.round(CROP * 0.04);
+    const cx = Math.round(sx * CROP), cy = Math.round(sy * CROP);
+    const x0 = Math.max(0, cx - R), y0 = Math.max(0, cy - R);
+    const x1 = Math.min(CROP, cx + R), y1 = Math.min(CROP, cy + R);
+    const w = x1 - x0;
+    const d = ctx2d(c).getImageData(x0, y0, w, y1 - y0).data;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 > R * R) continue;
+        const k = ((y - y0) * w + (x - x0)) * 4;
+        r += d[k]; g += d[k + 1]; b += d[k + 2]; n++;
+      }
+    }
+    return n ? [r / n, g / n, b / n].map(Math.round) : [128, 128, 128];
+  }
+
+  function setPhoto(id, canvas, pt, persist) {
+    const [sx, sy] = pt || autoPoint(canvas, SLOTS[id].kind);
+    state.photos[id] = { canvas, sx, sy, rgb: sample(canvas, sx, sy), data: null };
+    renderTile(id); renderThumbs(); renderProgress();
+    if (persist) save();
+  }
+
+  function setPoint(id, ev) {
+    const p = state.photos[id];
+    if (!p) return;
+    const r = ev.currentTarget.getBoundingClientRect();
+    p.sx = Math.min(0.96, Math.max(0.04, (ev.clientX - r.left) / r.width));
+    p.sy = Math.min(0.96, Math.max(0.04, (ev.clientY - r.top) / r.height));
+    p.rgb = sample(p.canvas, p.sx, p.sy);
+    renderTile(id); renderThumbs(); save();
+  }
+
+  /* ---------- Anzeige ---------- */
+  function renderTile(id) {
+    const t = ui.tiles[id], p = state.photos[id];
+    t.tile.classList.toggle('filled', !!p);
+    t.wrap.classList.toggle('has', !!p);
+    if (p) {
+      ctx2d(t.canvas).drawImage(p.canvas, 0, 0);
+      t.ring.style.left = p.sx * 100 + '%';
+      t.ring.style.top = p.sy * 100 + '%';
+      t.swatch.style.background = rgbCss(p.rgb);
+      t.btn.textContent = 'neu aufnehmen';
+    } else {
+      t.swatch.style.background = 'transparent';
+      t.btn.textContent = 'aus Fotos wählen';
+    }
+  }
+
+  function renderThumbs() {
+    for (const th of ui.thumbs) {
+      const p = state.photos[th.id];
+      if (p) {
+        if (!th.canvas) {
+          th.canvas = el('canvas', { width: 156, height: 156, role: 'img', 'aria-label': 'Foto ' + SLOTS[th.id].name });
+          th.holder.replaceWith(th.canvas);
+        }
+        th.canvas.getContext('2d').drawImage(p.canvas, 0, 0, 156, 156);
+        th.mini.style.background = rgbCss(p.rgb);
+      } else {
+        if (th.canvas) { th.canvas.replaceWith(th.holder); th.canvas = null; }
+        th.mini.style.background = 'transparent';
+      }
+    }
+  }
+
+  function renderProgress() {
+    const n = REQUIRED.filter((id) => state.photos[id]).length;
+    $('progress').innerHTML = `<span class="pl">${n} von 7 Fotos</span><span class="ps">${n}/7 Fotos</span>`;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 4500);
+  }
+
+  /* ---------- Speichern auf dem Tablet (übersteht ein Neuladen der Seite) ---------- */
+  let saveTimer;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 300); }
+  function doSave() {
+    try {
+      const photos = {};
+      for (const [id, p] of Object.entries(state.photos)) {
+        if (!p.data) p.data = p.canvas.toDataURL('image/jpeg', 0.85);
+        photos[id] = { img: p.data, sx: p.sx, sy: p.sy };
+      }
+      localStorage.setItem(STORE, JSON.stringify({ group: state.group, names: state.names, photos }));
+    } catch (e) { /* Speicher nicht verfügbar – die App läuft trotzdem */ }
+  }
+  function restore() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { data = null; }
+    if (!data) return;
+    state.group = data.group || '';
+    $('group').value = state.group;
+    for (const id of MIX) {
+      state.names[id] = (data.names && data.names[id]) || '';
+      ui.names[id].value = state.names[id];
+    }
+    for (const [id, p] of Object.entries(data.photos || {})) {
+      if (!SLOTS[id] || !p || !p.img) continue;
+      const img = new Image();
+      img.onload = () => {
+        const c = newCanvas();
+        ctx2d(c).drawImage(img, 0, 0, CROP, CROP);
+        state.photos[id] = { canvas: c, sx: p.sx, sy: p.sy, rgb: sample(c, p.sx, p.sy), data: p.img };
+        renderTile(id); renderThumbs(); renderProgress();
+      };
+      img.src = p.img;
+    }
+  }
+  function resetAll() {
+    if (!window.confirm('Alle Fotos und Eingaben löschen?')) return;
+    state.group = ''; state.names = {}; state.photos = {};
+    try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
+    $('group').value = '';
+    for (const id of MIX) ui.names[id].value = '';
+    for (const id of Object.keys(SLOTS)) renderTile(id);
+    renderThumbs(); renderProgress();
+  }
+
+  /* ---------- Bild erstellen ---------- */
+  const FONT = '"Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif';
+  const font = (w, s) => `${w} ${s}px ${FONT}`;
+  const INK = '#1b1d21', MUTED = '#5f6672';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitText(ctx, text, maxW, weight, size) {
+    let s = size;
+    ctx.font = font(weight, s);
+    while (ctx.measureText(text).width > maxW && s > 16) { s -= 2; ctx.font = font(weight, s); }
+  }
+  const lum = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  const DOTCOL = { rot: '#ff3b30', gruen: '#34c759', blau: '#4d7cff', weiss: '#ffffff' };
+
+  function drawTile(ctx, id, x, y, T, label, strong) {
+    const p = state.photos[id];
+    ctx.save();
+    roundRect(ctx, x, y, T, T, 18);
+    ctx.clip();
+    if (p) {
+      ctx.drawImage(p.canvas, x, y, T, T);
+    } else {
+      ctx.fillStyle = '#eef0f2'; ctx.fillRect(x, y, T, T);
+      ctx.fillStyle = '#8a919c'; ctx.font = font(500, 26); ctx.textAlign = 'center';
+      ctx.fillText('kein Foto', x + T / 2, y + T / 2 + 9);
+    }
+    ctx.restore();
+    if (p) {   // markierte Stelle
+      const rx = x + p.sx * T, ry = y + p.sy * T;
+      ctx.beginPath(); ctx.arc(rx, ry, 13, 0, Math.PI * 2);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.stroke();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    }
+    const sy = y + T + 14;
+    roundRect(ctx, x, sy, T, 26, 8);
+    ctx.fillStyle = p ? rgbCss(p.rgb) : '#f4f5f6'; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.stroke();
+
+    ctx.fillStyle = strong && label === '?' ? '#9aa0a8' : INK;
+    ctx.textAlign = 'center';
+    fitText(ctx, label, T + 50, strong ? 600 : 500, 34);
+    ctx.fillText(label, x + T / 2, sy + 26 + 46);
+  }
+
+  function drawDotLabel(ctx, dotsList, text, x, y) {   // links ausgerichtet: Punkte + Text
+    let cx = x;
+    for (const d of dotsList) {
+      ctx.beginPath(); ctx.arc(cx + 9, y - 11, 9, 0, Math.PI * 2);
+      ctx.fillStyle = DOTCOL[d]; ctx.fill();
+      if (d === 'weiss') { ctx.lineWidth = 1.5; ctx.strokeStyle = '#8b919b'; ctx.stroke(); }
+      cx += 22;
+    }
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(text, cx + 6, y);
+  }
+
+  function buildImage() {
+    const W = 1600, P = 80, T = 230, O = 92;
+    const ROW = T + 14 + 26 + 72 + 34;
+    const HEAD = 250;
+    const hasWhite = !!state.photos.weiss;
+    const VENN = 880;
+    const H = HEAD + MIX.length * ROW + (hasWhite ? ROW : 0) + VENN;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+
+    // Kopf
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 66);
+    ctx.fillText('Lichtfarben mischen', P, 124);
+    ctx.font = font(500, 32); ctx.fillStyle = MUTED;
+    ctx.fillText(state.group ? state.group : 'Gruppe: ________________', P, 182);
+    ctx.textAlign = 'right';
+    ctx.fillText(new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), W - P, 182);
+    ctx.fillStyle = '#e4e6e9'; ctx.fillRect(P, 214, W - 2 * P, 2);
+
+    // Gleichungen
+    const blockW = 4 * T + 3 * O;                       // breiteste Zeile: drei Fotos + Ergebnis
+    const xRes = (W + blockW) / 2 - T;
+    let y = HEAD + 10;
+    for (const id of MIX) {
+      const parts = SLOTS[id].parts, n = parts.length;
+      parts.forEach((pid, i) => {
+        const x = xRes - O - (n - i) * T - (n - 1 - i) * O;
+        drawTile(ctx, pid, x, y, T, SLOTS[pid].name, false);
+        ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(400, 78);
+        ctx.fillText(i < n - 1 ? '+' : '=', x + T + O / 2, y + T / 2 + 27);
+      });
+      drawTile(ctx, id, xRes, y, T, state.names[id] || '?', true);
+      y += ROW;
+    }
+    if (hasWhite) {
+      ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.font = font(500, 32);
+      ctx.fillText('Zum Vergleich: nur die weiße LED', xRes - 40, y + T / 2 + 11);
+      drawTile(ctx, 'weiss', xRes, y, T, 'Weiß', false);
+      y += ROW;
+    }
+
+    // Farbkreis aus den markierten Stellen
+    ctx.fillStyle = '#e4e6e9'; ctx.fillRect(P, y - 10, W - 2 * P, 2);
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 44);
+    ctx.fillText('Eure Farben im Farbkreis', P, y + 62);
+    ctx.font = font(500, 28); ctx.fillStyle = MUTED;
+    ctx.fillText('Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos.', P, y + 106);
+    drawVenn(ctx, W / 2, y + 150 + 330);
+    return c;
+  }
+
+  function drawVenn(ctx, cx, cy) {
+    const r = 240, d = 222, h = d * Math.sqrt(3) / 2;
+    const C = [[cx - d / 2, cy - h / 3], [cx + d / 2, cy - h / 3], [cx, cy + 2 * h / 3]];   // rot, grün, blau
+    const x0 = Math.floor(cx - d / 2 - r - 2), y0 = Math.floor(cy - h / 3 - r - 2);
+    const w = Math.ceil(d + 2 * r + 4), hh = Math.ceil(h + 2 * r + 4);
+    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: 'rgb' };
+    const col = {}, sum = {};
+    for (const [k, id] of Object.entries(regionId)) {
+      const p = state.photos[id];
+      col[k] = p ? p.rgb : [236, 238, 240];
+      sum[k] = [0, 0, 0];
+    }
+    const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = hh;
+    const tctx = tmp.getContext('2d');
+    const im = tctx.createImageData(w, hh);
+    for (let j = 0; j < hh; j++) {
+      for (let i = 0; i < w; i++) {
+        const X = x0 + i + 0.5, Y = y0 + j + 0.5;
+        let m = 0;
+        C.forEach(([a, b], k) => { if ((X - a) ** 2 + (Y - b) ** 2 <= r * r) m |= 1 << k; });
+        if (!m) continue;
+        const q = (j * w + i) * 4, c = col[m];
+        im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
+        sum[m][0] += X; sum[m][1] += Y; sum[m][2]++;
+      }
+    }
+    tctx.putImageData(im, 0, 0);
+    ctx.drawImage(tmp, x0, y0);
+    ctx.lineWidth = 3; ctx.strokeStyle = INK;
+    for (const [a, b] of C) { ctx.beginPath(); ctx.arc(a, b, r, 0, Math.PI * 2); ctx.stroke(); }
+
+    const label = (k) => {
+      const id = regionId[k];
+      return SLOTS[id].parts ? (state.names[id] || '?') : SLOTS[id].name;
+    };
+    ctx.textAlign = 'center';
+    for (const k of Object.keys(regionId)) {
+      const [sx, sy, n] = sum[k];
+      if (!n) continue;
+      const t = label(k);
+      fitText(ctx, t, ['3', '5', '6'].includes(k) ? 128 : (k === '7' ? 150 : 200), 600, 32);
+      ctx.fillStyle = lum(col[k]) > 0.5 ? INK : '#ffffff';
+      ctx.fillText(t, sx / n, sy / n + 11);
+    }
+  }
+
+  let current = null;
+  function makeImage() {
+    const missing = REQUIRED.filter((id) => !state.photos[id]).map((id) => SLOTS[id].name);
+    const c = buildImage();
+    c.toBlob((blob) => {
+      if (!blob) { toast('Das Bild konnte nicht erstellt werden. Versucht es noch einmal.'); return; }
+      if (current) URL.revokeObjectURL(current.url);
+      const now = new Date();
+      const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const slug = (state.group || 'Gruppe').normalize('NFKD').replace(/[^\w-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 30) || 'Gruppe';
+      const name = `Lichtfarben_${slug}_${day}.png`;
+      let file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+      current = { blob, file, name, url: URL.createObjectURL(blob) };
+      $('preview').src = current.url;
+      const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+      $('share').hidden = !canShare;
+      const warn = $('missing');
+      warn.hidden = !missing.length;
+      warn.textContent = missing.length ? 'Es fehlen noch Fotos: ' + missing.join(', ') + '.' : '';
+      $('sheet').hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('close').focus();
+    }, 'image/png');
+  }
+  function closeSheet() {
+    $('sheet').hidden = true;
+    document.body.style.overflow = '';
+    $('make').focus();
+  }
+  function share() {
+    if (!current || !current.file) return;
+    navigator.share({ files: [current.file], title: 'Lichtfarben mischen' }).catch(() => { /* abgebrochen */ });
+  }
+  function download() {
+    if (!current) return;
+    const a = el('a', { href: current.url, download: current.name });
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  build();
+  for (const id of Object.keys(SLOTS)) renderTile(id);
+  renderThumbs(); renderProgress();
+  restore();
+})();
+</script>
+</body>
+</html>
