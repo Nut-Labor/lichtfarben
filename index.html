@@ -238,20 +238,20 @@
     rg:    { name: 'Rot + Grün',        parts: ['rot', 'gruen'],         dots: ['rot', 'gruen'],         kind: 'chroma' },
     rb:    { name: 'Rot + Blau',        parts: ['rot', 'blau'],          dots: ['rot', 'blau'],          kind: 'chroma' },
     gb:    { name: 'Grün + Blau',       parts: ['gruen', 'blau'],        dots: ['gruen', 'blau'],        kind: 'chroma' },
-    rgb:   { name: 'Alle drei LEDs', dots: ['rot', 'gruen', 'blau'], kind: 'neutral' },     // freiwilliges Vergleichsfoto
-    weiss: { name: 'Weiße LED', dots: ['weiss'], kind: 'neutral' },
+    rgb:   { name: 'Rot + Grün + Blau', dots: ['rot', 'gruen', 'blau'], kind: 'neutral' },
+    weiss: { name: 'Weiße LED', dots: ['weiss'], kind: 'neutral' },   // liefert das saubere Weiß für die Mitte der Farbmischung
   };
   const BASE = ['rot', 'gruen', 'blau'];
-  // Mischungszeilen: Bei Rot + Grün + Blau zeigt das Ergebnisfoto die weiße LED
-  // (gemischtes Weiß hat in unseren Kästen einen Farbstich, weil die LEDs unterschiedlich hell sind).
+  // Mischungszeilen. Die Schülerinnen und Schüler mischen selbst; das Foto der weißen LED wird nur
+  // für die Mitte der Farbmischung am Ende verwendet (gemischtes Weiß hat in unseren Kästen einen Farbstich).
   const ROWS = [
     { key: 'rg',  parts: ['rot', 'gruen'],         result: 'rg' },
     { key: 'rb',  parts: ['rot', 'blau'],          result: 'rb' },
     { key: 'gb',  parts: ['gruen', 'blau'],        result: 'gb' },
-    { key: 'rgb', parts: ['rot', 'gruen', 'blau'], result: 'weiss' },
+    { key: 'rgb', parts: ['rot', 'gruen', 'blau'], result: 'rgb' },
   ];
   const MIX = ROWS.map((r) => r.key);
-  const REQUIRED = [...BASE, 'rg', 'rb', 'gb', 'weiss'];
+  const REQUIRED = [...BASE, 'rg', 'rb', 'gb', 'rgb', 'weiss'];
 
   const state = { group: '', names: {}, photos: {} };   // photos[id] = { canvas, sx, sy, rgb, data }
   const ui = { tiles: {}, thumbs: [], names: {} };
@@ -330,16 +330,13 @@
       input.addEventListener('input', () => { state.names[id] = input.value.trim(); save(); });
       ui.names[id] = input;
       const farbe = el('div', { class: 'farbe' }, el('label', { for: 'name-' + id, text: 'Farbe' }), input);
-      if (row.result === 'weiss') {
-        farbe.append(el('p', { class: 'note', text: 'Schaut zuerst, was bei allen drei LEDs passiert. Fürs Foto schaltet ihr dann nur die weiße LED ein.' }));
-      }
       const result = el('div', { class: 'result' }, makeTile(row.result));
       mixes.append(el('div', { class: 'eq' }, terms, result, farbe));
     }
-    // Freiwillig: das Mischlicht aller drei LEDs zum Vergleich
-    const cmpTerms = el('div', { class: 'terms' }, el('p', { class: 'cmp', text: 'Freiwillig: alle drei LEDs zusammen' }));
-    const cmpResult = el('div', { class: 'result' }, makeTile('rgb'));
-    const cmpNote = el('div', { class: 'farbe' }, el('p', { class: 'note', text: 'Vergleicht dieses Foto mit dem Foto der weißen LED.' }));
+    // Zum Schluss: die weiße LED (ihr Weiß kommt in die Mitte der Farbmischung)
+    const cmpTerms = el('div', { class: 'terms' }, el('p', { class: 'cmp', text: 'Zum Schluss: nur die weiße LED' }));
+    const cmpResult = el('div', { class: 'result' }, makeTile('weiss'));
+    const cmpNote = el('div', { class: 'farbe' }, el('p', { class: 'note', text: 'Vergleicht mit Rot + Grün + Blau. Dieses Weiß kommt in die Mitte eurer Farbmischung.' }));
     mixes.append(el('div', { class: 'eq' }, cmpTerms, cmpResult, cmpNote));
 
     $('group').addEventListener('input', (e) => { state.group = e.target.value.trim(); save(); });
@@ -489,7 +486,8 @@
 
   function renderProgress() {
     const n = REQUIRED.filter((id) => state.photos[id]).length;
-    $('progress').innerHTML = `<span class="pl">${n} von 7 Fotos</span><span class="ps">${n}/7 Fotos</span>`;
+    const all = REQUIRED.length;
+    $('progress').innerHTML = `<span class="pl">${n} von ${all} Fotos</span><span class="ps">${n}/${all} Fotos</span>`;
   }
 
   let toastTimer;
@@ -616,9 +614,9 @@
     const W = 1600, P = 80, T = 230, O = 92;
     const ROW = T + 14 + 26 + 72 + 34;
     const HEAD = 250;
-    const hasMix3 = !!state.photos.rgb;
+    const hasWhite = !!state.photos.weiss;
     const VENN = 880;
-    const H = HEAD + ROWS.length * ROW + (hasMix3 ? ROW : 0) + VENN;
+    const H = HEAD + ROWS.length * ROW + (hasWhite ? ROW : 0) + VENN;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
@@ -646,22 +644,23 @@
         ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(400, 78);
         ctx.fillText(i < n - 1 ? '+' : '=', x + T + O / 2, y + T / 2 + 27);
       });
-      drawTile(ctx, row.result, xRes, y, T, state.names[row.key] || '?', true, row.result === 'weiss' ? 'Foto: weiße LED' : '');
+      drawTile(ctx, row.result, xRes, y, T, state.names[row.key] || '?', true);
       y += ROW;
     }
-    if (hasMix3) {
+    if (hasWhite) {
       ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.font = font(500, 32);
-      ctx.fillText('Zum Vergleich: alle drei LEDs zusammen', xRes - 40, y + T / 2 + 11);
-      drawTile(ctx, 'rgb', xRes, y, T, 'Mischlicht', false);
+      ctx.fillText('Zum Vergleich: nur die weiße LED', xRes - 40, y + T / 2 + 11);
+      drawTile(ctx, 'weiss', xRes, y, T, 'Weiß (LED)', false);
       y += ROW;
     }
 
-    // Farbkreis aus den markierten Stellen
+    // Darstellung der additiven Farbmischung aus den markierten Stellen
     ctx.fillStyle = '#e4e6e9'; ctx.fillRect(P, y - 10, W - 2 * P, 2);
     ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 44);
-    ctx.fillText('Eure Farben im Farbkreis', P, y + 62);
+    ctx.fillText('Eure additive Farbmischung', P, y + 62);
     ctx.font = font(500, 28); ctx.fillStyle = MUTED;
-    ctx.fillText('Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos, die Mitte das Licht der weißen LED.', P, y + 106);
+    ctx.fillText(hasWhite ? 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos, die Mitte das Licht der weißen LED.'
+                          : 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos.', P, y + 106);
     drawVenn(ctx, W / 2, y + 150 + 330);
     return c;
   }
@@ -671,7 +670,8 @@
     const C = [[cx - d / 2, cy - h / 3], [cx + d / 2, cy - h / 3], [cx, cy + 2 * h / 3]];   // rot, grün, blau
     const x0 = Math.floor(cx - d / 2 - r - 2), y0 = Math.floor(cy - h / 3 - r - 2);
     const w = Math.ceil(d + 2 * r + 4), hh = Math.ceil(h + 2 * r + 4);
-    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: 'weiss' };
+    // Mitte: Weiß der weißen LED (eindeutiger als das gemischte Weiß); ohne dieses Foto das gemischte Weiß
+    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: state.photos.weiss ? 'weiss' : 'rgb' };
     const nameKey = { 3: 'rg', 5: 'rb', 6: 'gb', 7: 'rgb' };
     const col = {}, sum = {};
     for (const [k, id] of Object.entries(regionId)) {
