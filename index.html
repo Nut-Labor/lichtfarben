@@ -82,12 +82,10 @@
   .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 36px; }
   .swatch { flex: 1 1 70px; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .22); background: transparent; }
   .tile-wrap:not(.has) .swatch { border-style: dashed; border-color: var(--line); }
-  .regler { display: grid; gap: 0; }
-  .rl { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
-  .rn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-  .rl input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--wall); }
-  .rl.rot input[type=range] { accent-color: var(--rot); }
-  .tile-wrap:not(.has) .regler { display: none; }
+  .hell { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .hell svg { flex: none; }
+  .hell input[type=range] { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--wall); }
+  .tile-wrap:not(.has) .hell { display: none; }
   .small-btn {
     background: none; border: 0; padding: 6px 2px; color: var(--muted); font-size: 15px;
     text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
@@ -129,7 +127,6 @@
     .farbe input { max-width: none; }
     .cmp { text-align: left; max-width: none; }
     .take-cta { font-size: 13px; }
-    .rl { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
 
   /* Leiste unten */
@@ -191,13 +188,13 @@
 
   <section aria-labelledby="h-basis">
     <h2 id="h-basis">Die drei Lichtfarben</h2>
-    <p class="hint">Immer nur eine LED einschalten. Tippt danach auf das Foto, um die Stelle für das Farbfeld zu wählen. Sieht ein Foto anders aus als mit dem Auge, stellt es mit den Reglern „Helligkeit“ und „Rot“ darunter so ein, wie ihr es seht.</p>
+    <p class="hint">Immer nur eine LED einschalten. Tippt danach auf das Foto, um die Stelle für das Farbfeld zu wählen. Sieht ein Foto anders aus als mit dem Auge, macht es mit dem Regler darunter heller oder dunkler.</p>
     <div class="basis" id="basis"></div>
   </section>
 
   <section aria-labelledby="h-mix">
     <h2 id="h-mix">Gemischt</h2>
-    <p class="hint">Zwei oder drei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht. Passt die Farbe im Foto nicht, stellt sie mit den Reglern „Helligkeit“ und „Rot“ ein.</p>
+    <p class="hint">Zwei oder drei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht. Passt die Farbe im Foto nicht, zieht es mit dem Regler heller.</p>
     <div id="mixes"></div>
   </section>
 </div>
@@ -260,7 +257,7 @@
   const MIX = ROWS.map((r) => r.key);
   const REQUIRED = [...BASE, 'rg', 'rb', 'gb', 'rgb', 'weiss'];
 
-  const state = { group: '', names: {}, photos: {} };   // photos[id] = { orig, canvas, ev, red, sx, sy, rgb, data }
+  const state = { group: '', names: {}, photos: {} };   // photos[id] = { orig, canvas, ev, sx, sy, rgb, data }
   const ui = { tiles: {}, thumbs: [], names: {} };
   let currentSlot = null;
 
@@ -277,6 +274,13 @@
   }
   const dots = (list) => el('span', { class: 'dots', 'aria-hidden': 'true' }, ...list.map((d) => el('span', { class: 'dot ' + d })));
   const rgbCss = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  const sunIcon = (px) => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', px); s.setAttribute('height', px); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'
+      + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line x1="12" y1="2.5" x2="12" y2="5" transform="rotate(${a} 12 12)"/>`).join('') + '</g>';
+    return s;
+  };
   const camIcon = () => {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'cam'); s.setAttribute('aria-hidden', 'true');
@@ -304,17 +308,13 @@
     const btn = el('button', { type: 'button', class: 'small-btn', text: 'aus Fotos wählen' });
     btn.addEventListener('click', () => (state.photos[id] ? pick(id, 'cam') : pick(id, 'lib')));
     const under = el('div', { class: 'under' }, swatch, btn);
-    const evRange = el('input', { type: 'range', min: '-1', max: '2', step: '0.1', value: '0', 'aria-label': `Helligkeit ${s.name}` });
-    const redRange = el('input', { type: 'range', min: '0', max: '2', step: '0.1', value: '0', 'aria-label': `Rot verstärken ${s.name}` });
-    evRange.addEventListener('input', () => setAdjust(id, 'ev', parseFloat(evRange.value)));
-    redRange.addEventListener('input', () => setAdjust(id, 'red', parseFloat(redRange.value)));
-    const regler = el('div', { class: 'regler' },
-      el('label', { class: 'rl' }, el('span', { class: 'rn', text: 'Helligkeit' }), evRange),
-      el('label', { class: 'rl rot' }, el('span', { class: 'rn' }, el('span', { class: 'dot rot', 'aria-hidden': 'true' }), document.createTextNode('Rot')), redRange));
+    const range = el('input', { type: 'range', min: '-1', max: '3', step: '0.25', value: '0', 'aria-label': `Helligkeit ${s.name}` });
+    range.addEventListener('input', () => setEV(id, parseFloat(range.value)));
+    const hell = el('div', { class: 'hell' }, sunIcon(14), range, sunIcon(22));
 
     if (captioned) wrap.append(el('span', { class: 'tile-cap' }, dots(s.dots), document.createTextNode(s.name)));
-    wrap.append(tile, under, regler);
-    ui.tiles[id] = { wrap, tile, canvas, ring, swatch, btn, evRange, redRange };
+    wrap.append(tile, under, hell);
+    ui.tiles[id] = { wrap, tile, canvas, ring, swatch, btn, range };
     return wrap;
   }
 
@@ -447,56 +447,47 @@
     return n ? [r / n, g / n, b / n].map(Math.round) : [128, 128, 128];
   }
 
-  // Bildkorrektur mit zwei Reglern. Gerechnet wird mit der Lichtmenge (linear), danach zurück in 0–255-Werte.
-  //  1. Rot: verstärkt nur den Rotanteil (ändert also den Farbton).
-  //  2. Helligkeit: rechnet alle drei Anteile mit demselben Faktor hoch – bei jedem Bildpunkt aber nur so weit,
-  //     bis sein größter Wert 255 erreicht. Der Farbton bleibt dabei erhalten.
-  const TO_LIN = new Float32Array(256);
-  for (let v = 0; v < 256; v++) { const c = v / 255; TO_LIN[v] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
-  const NL = 4096, TO_SRGB = new Uint8ClampedArray(NL + 1);
-  for (let i = 0; i <= NL; i++) { const l = i / NL; TO_SRGB[i] = Math.round((l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055) * 255); }
-  function applyAdjust(p) {
-    const ctx = ctx2d(p.canvas);
-    if (!p.ev && !p.red) { ctx.drawImage(p.orig, 0, 0); return; }
-    const kb = Math.pow(2, p.ev || 0), kr = Math.pow(2, p.red || 0);
-    const img = ctx2d(p.orig).getImageData(0, 0, CROP, CROP), d = img.data;
-    for (let i = 0; i < d.length; i += 4) {
-      let r = TO_LIN[d[i]] * kr * kb, g = TO_LIN[d[i + 1]] * kb, b = TO_LIN[d[i + 2]] * kb;
-      const m = Math.max(r, g, b);
-      if (m > 1) { r /= m; g /= m; b /= m; }
-      d[i] = TO_SRGB[(r * NL) | 0]; d[i + 1] = TO_SRGB[(g * NL) | 0]; d[i + 2] = TO_SRGB[(b * NL) | 0];
+  // Helligkeit wie eine nachträgliche Belichtungskorrektur: im linearen Licht verstärken, dann zurück nach sRGB.
+  // Helle Kanäle laufen dabei ins Weiß – so wie im Kamerabild vor dem Auslösen.
+  const lutCache = {};
+  function lutFor(ev) {
+    if (lutCache[ev]) return lutCache[ev];
+    const g = Math.pow(2, ev), lut = new Uint8ClampedArray(256);
+    for (let v = 0; v < 256; v++) {
+      const c = v / 255;
+      const lin = Math.min(1, (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)) * g);
+      lut[v] = Math.round((lin <= 0.0031308 ? lin * 12.92 : 1.055 * Math.pow(lin, 1 / 2.4) - 0.055) * 255);
     }
+    return (lutCache[ev] = lut);
+  }
+  function applyEV(p) {
+    const ctx = ctx2d(p.canvas);
+    if (!p.ev) { ctx.drawImage(p.orig, 0, 0); return; }
+    const img = ctx2d(p.orig).getImageData(0, 0, CROP, CROP), d = img.data, lut = lutFor(p.ev);
+    for (let i = 0; i < d.length; i += 4) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
     ctx.putImageData(img, 0, 0);
   }
-  function makePhoto(orig, sx, sy, ev, red, data) {
-    const p = { orig, canvas: newCanvas(), ev: ev || 0, red: red || 0, sx, sy, rgb: null, data: data || null };
-    applyAdjust(p);
+  function makePhoto(orig, sx, sy, ev, data) {
+    const p = { orig, canvas: newCanvas(), ev: ev || 0, sx, sy, rgb: null, data: data || null };
+    applyEV(p);
     p.rgb = sample(p.canvas, sx, sy);
     return p;
   }
 
   function setPhoto(id, canvas, pt, persist) {
     const [sx, sy] = pt || autoPoint(canvas, SLOTS[id].kind);
-    state.photos[id] = makePhoto(canvas, sx, sy, 0, 0, null);
+    state.photos[id] = makePhoto(canvas, sx, sy, 0, null);
     renderTile(id); renderThumbs(); renderProgress();
     if (persist) save();
   }
 
-  // Reglerbewegungen zusammenfassen: höchstens einmal pro Bildschirmbild neu rechnen
-  const pending = {};
-  function setAdjust(id, key, value) {
+  function setEV(id, value) {
     const p = state.photos[id];
     if (!p) return;
-    p[key] = value;
-    if (pending[id]) return;
-    pending[id] = requestAnimationFrame(() => {
-      pending[id] = 0;
-      const q = state.photos[id];
-      if (!q) return;
-      applyAdjust(q);
-      q.rgb = sample(q.canvas, q.sx, q.sy);
-      renderTile(id); renderThumbs(); save();
-    });
+    p.ev = value;
+    applyEV(p);
+    p.rgb = sample(p.canvas, p.sx, p.sy);
+    renderTile(id); renderThumbs(); save();
   }
 
   function setPoint(id, ev) {
@@ -520,13 +511,11 @@
       t.ring.style.top = p.sy * 100 + '%';
       t.swatch.style.background = rgbCss(p.rgb);
       t.btn.textContent = 'neu aufnehmen';
-      t.evRange.value = p.ev;
-      t.redRange.value = p.red;
+      t.range.value = p.ev;
     } else {
       t.swatch.style.background = 'transparent';
       t.btn.textContent = 'aus Fotos wählen';
-      t.evRange.value = 0;
-      t.redRange.value = 0;
+      t.range.value = 0;
     }
   }
 
@@ -569,7 +558,7 @@
       const photos = {};
       for (const [id, p] of Object.entries(state.photos)) {
         if (!p.data) p.data = p.orig.toDataURL('image/jpeg', 0.85);
-        photos[id] = { img: p.data, sx: p.sx, sy: p.sy, ev: p.ev, red: p.red };
+        photos[id] = { img: p.data, sx: p.sx, sy: p.sy, ev: p.ev };
       }
       localStorage.setItem(STORE, JSON.stringify({ group: state.group, names: state.names, photos }));
     } catch (e) { /* Speicher nicht verfügbar – die App läuft trotzdem */ }
@@ -590,7 +579,7 @@
       img.onload = () => {
         const c = newCanvas();
         ctx2d(c).drawImage(img, 0, 0, CROP, CROP);
-        state.photos[id] = makePhoto(c, p.sx, p.sy, p.ev || 0, p.red || 0, p.img);
+        state.photos[id] = makePhoto(c, p.sx, p.sy, p.ev || 0, p.img);
         renderTile(id); renderThumbs(); renderProgress();
       };
       img.src = p.img;
