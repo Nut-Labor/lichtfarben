@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lichtfarben">
+<meta name="theme-color" content="#1b1d21">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>Lichtfarben mischen</title>
+<style>
+  :root {
+    --box: #1b1d21;          /* Innenraum des Guckkastens */
+    --panel: #24272d;
+    --line: #3d424b;
+    --muted: #a0a7b2;
+    --wall: #f3f3ef;         /* weiße Rückwand */
+    --ink: #1b1d21;
+    --rot: #ff3b30;
+    --gruen: #34c759;
+    --blau: #4d7cff;
+    --font: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--box);
+    color: var(--wall);
+    font: 17px/1.45 var(--font);
+    padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid var(--wall); outline-offset: 3px; }
+  p { margin: 0; }
+
+  /* Kopf (bewusst ohne Farbmischungsbild – das sollen die Schülerinnen und Schüler selbst herausfinden) */
+  .head { margin: 10px 0 30px; }
+  h1 { font-size: 40px; line-height: 1.08; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .lead { color: var(--muted); max-width: 58ch; }
+
+  .group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 34px; }
+  .group label { font-weight: 600; }
+  input[type=text] {
+    background: var(--panel); border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 11px 14px; min-width: 0; font-size: 17px;
+  }
+  input[type=text]::placeholder { color: #7d8490; }
+  input[type=text]:focus { border-color: var(--wall); outline: none; }
+  .group input { flex: 1 1 260px; max-width: 420px; }
+
+  section { margin: 0 0 40px; }
+  h2 { font-size: 23px; line-height: 1.2; font-weight: 600; margin: 0 0 4px; }
+  .hint { color: var(--muted); margin-bottom: 18px; max-width: 62ch; }
+
+  /* Fotokacheln */
+  .basis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .tile-wrap { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .tile { position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: var(--panel); }
+  .tile canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+  .tile .ring {
+    position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%;
+    border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, .6), inset 0 0 0 2px rgba(0, 0, 0, .35);
+    pointer-events: none;
+  }
+  .take {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    background: transparent; border: 2px dashed var(--line); border-radius: 14px; padding: 10px; text-align: center;
+  }
+  .take:active { background: #2a2e35; }
+  .take .cam { width: 34px; height: 34px; opacity: .85; }
+  .take-name { font-weight: 600; font-size: 19px; display: inline-flex; align-items: center; gap: 8px; }
+  .take-cta { color: var(--muted); font-size: 15px; }
+  .tile.filled .take { display: none; }
+  .tile:not(.filled) canvas, .tile:not(.filled) .ring { visibility: hidden; }
+
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 36px; }
+  .swatch { flex: 1 1 70px; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, .22); background: transparent; }
+  .tile-wrap:not(.has) .swatch { border-style: dashed; border-color: var(--line); }
+  .regler { display: grid; gap: 0; }
+  .rl { display: grid; grid-template-columns: 86px minmax(0, 1fr); align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+  .rn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .rl input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--wall); }
+  .rl.rot input[type=range] { accent-color: var(--rot); }
+  .tile-wrap:not(.has) .regler { display: none; }
+  .small-btn {
+    background: none; border: 0; padding: 6px 2px; color: var(--muted); font-size: 15px;
+    text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+  }
+  .tile-cap { font-weight: 600; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+  .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .dot.rot { background: var(--rot); }
+  .dot.gruen { background: var(--gruen); }
+  .dot.blau { background: var(--blau); }
+  .dot.weiss { background: #fff; box-shadow: inset 0 0 0 1.5px #8b919b; }
+  .dots { display: inline-flex; gap: 3px; }
+
+  /* Gleichungen: Foto + Foto = Foto */
+  .eq {
+    display: grid; grid-template-columns: auto minmax(150px, 220px) minmax(170px, 1fr);
+    grid-template-areas: "terms result farbe"; align-items: center; gap: 14px 20px;
+    padding: 18px 0; border-top: 1px solid #2c3037;
+  }
+  .eq:first-of-type { border-top: 0; padding-top: 4px; }
+  .terms { grid-area: terms; display: flex; align-items: center; gap: 8px; }
+  .result { grid-area: result; }
+  .farbe { grid-area: farbe; display: flex; flex-direction: column; gap: 6px; }
+  .farbe label { font-weight: 600; }
+  .farbe input { width: 100%; max-width: 320px; }
+  .op { font-size: 40px; font-weight: 300; color: var(--muted); width: 26px; text-align: center; line-height: 1; }
+  .thumb { width: 78px; display: flex; flex-direction: column; gap: 5px; align-items: center; }
+  .thumb canvas, .thumb .ph { width: 78px; height: 78px; border-radius: 10px; display: block; }
+  .thumb .ph { border: 1.5px dashed var(--line); display: flex; align-items: center; justify-content: center; }
+  .thumb .mini { width: 78px; height: 10px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .2); }
+  .thumb span.n { font-size: 14px; color: var(--muted); }
+  .cmp { color: var(--muted); max-width: 22ch; text-align: right; }
+  .note { color: var(--muted); max-width: 32ch; }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .basis { gap: 10px; }
+    .eq { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "terms terms" "result farbe"; }
+    .farbe input { max-width: none; }
+    .cmp { text-align: left; max-width: none; }
+    .take-cta { font-size: 13px; }
+    .rl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+
+  /* Leiste unten */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding: 12px max(18px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+    background: rgba(27, 29, 33, .94); border-top: 1px solid #2c3037;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .bar .wrap { display: flex; align-items: center; gap: 16px; }
+  .progress { color: var(--muted); margin-right: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .progress .ps { display: none; }
+  .primary {
+    background: var(--wall); color: var(--ink); border: 0; border-radius: 999px;
+    padding: 13px 26px; font-weight: 600; font-size: 18px;
+  }
+  .primary:active { transform: translateY(1px); }
+  .secondary { background: transparent; color: var(--wall); border: 1.5px solid var(--line); border-radius: 999px; padding: 12px 22px; font-weight: 600; }
+  .quiet { background: none; border: 0; color: var(--muted); padding: 10px 6px; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Ergebnis */
+  .sheet { position: fixed; inset: 0; z-index: 10; background: rgba(12, 13, 15, .86); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto;
+    padding: max(18px, env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); }
+  .sheet[hidden] { display: none; }
+  .sheet-inner { background: var(--box); border: 1px solid #30343c; border-radius: 18px; width: min(760px, 100%); padding: 20px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .sheet img { display: block; width: 100%; height: auto; border-radius: 10px; background: #fff; }
+  .sheet-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 10px; }
+  .warn { background: #3a2f17; color: #ffd98a; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; }
+  .small { color: var(--muted); font-size: 15px; }
+  .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 20;
+    background: #3a2f17; color: #ffd98a; padding: 10px 16px; border-radius: 10px; max-width: 90vw; }
+  .toast[hidden] { display: none; }
+
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* schmale Handys: muss nach den Grundregeln der Leiste stehen */
+  @media (max-width: 480px) {
+    .bar .wrap { gap: 8px; }
+    .progress { font-size: 14px; }
+    .progress .pl { display: none; }
+    .progress .ps { display: inline; }
+    .bar .quiet { font-size: 14px; padding: 10px 2px; }
+    .primary { padding: 11px 16px; font-size: 17px; }
+    .bar button { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <h1>Lichtfarben mischen</h1>
+    <p class="lead">Schaltet im Guckkasten die LEDs ein und fotografiert jedes Mal die weiße Rückwand. Zum Schluss erstellt ihr daraus ein Bild.</p>
+  </header>
+
+  <div class="group">
+    <label for="group">Gruppe</label>
+    <input type="text" id="group" placeholder="Namen oder Gruppennummer" autocomplete="off" maxlength="40">
+  </div>
+
+  <section aria-labelledby="h-basis">
+    <h2 id="h-basis">Die drei Lichtfarben</h2>
+    <p class="hint">Immer nur eine LED einschalten. Tippt danach auf das Foto, um die Stelle für das Farbfeld zu wählen. Sieht ein Foto anders aus als mit dem Auge, stellt es mit den Reglern „Helligkeit“ und „Rot“ darunter so ein, wie ihr es seht.</p>
+    <div class="basis" id="basis"></div>
+  </section>
+
+  <section aria-labelledby="h-mix">
+    <h2 id="h-mix">Gemischt</h2>
+    <p class="hint">Zwei oder drei LEDs gleichzeitig einschalten. Schreibt dazu, welche Farbe ihr seht. Passt die Farbe im Foto nicht, stellt sie mit den Reglern „Helligkeit“ und „Rot“ ein.</p>
+    <div id="mixes"></div>
+  </section>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <p class="progress" id="progress" aria-live="polite"></p>
+    <button type="button" class="quiet" id="reset">Neu beginnen</button>
+    <button type="button" class="primary" id="make">Bild erstellen</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-h">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="sheet-h">Euer Bild</h2>
+      <button type="button" class="quiet" id="close">Schließen</button>
+    </div>
+    <p class="warn" id="missing" hidden></p>
+    <img id="preview" alt="Gegenüberstellung eurer Fotos und Farbfelder">
+    <div class="sheet-actions">
+      <button type="button" class="primary" id="share" hidden>In Fotos sichern oder teilen</button>
+      <button type="button" class="secondary" id="download">Herunterladen</button>
+    </div>
+    <p class="small">Klappt das Sichern nicht? Haltet das Bild lange gedrückt und wählt „Zu Fotos hinzufügen“.</p>
+  </div>
+</div>
+
+<p class="toast" id="toast" hidden role="status"></p>
+
+<input type="file" id="cam" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input type="file" id="lib" class="vh" accept="image/*" tabindex="-1" aria-hidden="true">
+
+<script>
+(() => {
+  'use strict';
+
+  // Alles bleibt auf dem Tablet: Fotos werden nur im Browser verarbeitet und nirgends hochgeladen.
+  const CROP = 640;                       // Fotos werden quadratisch auf 640 × 640 px zugeschnitten
+  const STORE = 'lichtfarben-rot-addieren-v1';   // eigener Speicher: der Rot-Regler arbeitet hier anders als in index.html
+  const SLOTS = {
+    rot:   { name: 'Rot',  dots: ['rot'], kind: 'chroma' },
+    gruen: { name: 'Grün', dots: ['gruen'], kind: 'chroma' },
+    blau:  { name: 'Blau', dots: ['blau'], kind: 'chroma' },
+    rg:    { name: 'Rot + Grün',        parts: ['rot', 'gruen'],         dots: ['rot', 'gruen'],         kind: 'chroma' },
+    rb:    { name: 'Rot + Blau',        parts: ['rot', 'blau'],          dots: ['rot', 'blau'],          kind: 'chroma' },
+    gb:    { name: 'Grün + Blau',       parts: ['gruen', 'blau'],        dots: ['gruen', 'blau'],        kind: 'chroma' },
+    rgb:   { name: 'Rot + Grün + Blau', dots: ['rot', 'gruen', 'blau'], kind: 'neutral' },
+    weiss: { name: 'Weiße LED', dots: ['weiss'], kind: 'neutral' },   // liefert das saubere Weiß für die Mitte der Farbmischung
+  };
+  const BASE = ['rot', 'gruen', 'blau'];
+  // Mischungszeilen. Die Schülerinnen und Schüler mischen selbst; das Foto der weißen LED wird nur
+  // für die Mitte der Farbmischung am Ende verwendet (gemischtes Weiß hat in unseren Kästen einen Farbstich).
+  const ROWS = [
+    { key: 'rg',  parts: ['rot', 'gruen'],         result: 'rg' },
+    { key: 'rb',  parts: ['rot', 'blau'],          result: 'rb' },
+    { key: 'gb',  parts: ['gruen', 'blau'],        result: 'gb' },
+    { key: 'rgb', parts: ['rot', 'gruen', 'blau'], result: 'rgb' },
+  ];
+  const MIX = ROWS.map((r) => r.key);
+  const REQUIRED = [...BASE, 'rg', 'rb', 'gb', 'rgb', 'weiss'];
+
+  const state = { group: '', names: {}, photos: {} };   // photos[id] = { orig, canvas, ev, red, sx, sy, rgb, data }
+  const ui = { tiles: {}, thumbs: [], names: {} };
+  let currentSlot = null;
+
+  const $ = (id) => document.getElementById(id);
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'text') e.textContent = v;
+      else e.setAttribute(k, v);
+    }
+    for (const k of kids) if (k) e.append(k);
+    return e;
+  }
+  const dots = (list) => el('span', { class: 'dots', 'aria-hidden': 'true' }, ...list.map((d) => el('span', { class: 'dot ' + d })));
+  const rgbCss = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+  const camIcon = () => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'cam'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 7.5h3l1.6-2.2h6.8L17 7.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>';
+    return s;
+  };
+
+  /* ---------- Kacheln ---------- */
+  function makeTile(id) {
+    const s = SLOTS[id];
+    const wrap = el('div', { class: 'tile-wrap', 'data-slot': id });
+    const tile = el('div', { class: 'tile' });
+    const canvas = el('canvas', { width: CROP, height: CROP, role: 'img', 'aria-label': `Foto ${s.name}` });
+    const ring = el('div', { class: 'ring' });
+    const captioned = BASE.includes(id);
+    const take = el('button', { type: 'button', class: 'take', 'aria-label': `${s.name}: Foto aufnehmen` },
+      camIcon(),
+      captioned ? null : el('span', { class: 'take-name' }, dots(s.dots), document.createTextNode(s.name)),
+      el('span', { class: 'take-cta', text: 'Foto aufnehmen' }));
+    take.addEventListener('click', () => pick(id, 'cam'));
+    canvas.addEventListener('click', (ev) => setPoint(id, ev));
+    tile.append(canvas, ring, take);
+
+    const swatch = el('span', { class: 'swatch', 'aria-hidden': 'true' });
+    const btn = el('button', { type: 'button', class: 'small-btn', text: 'aus Fotos wählen' });
+    btn.addEventListener('click', () => (state.photos[id] ? pick(id, 'cam') : pick(id, 'lib')));
+    const under = el('div', { class: 'under' }, swatch, btn);
+    const evRange = el('input', { type: 'range', min: '-1', max: '2', step: '0.1', value: '0', 'aria-label': `Helligkeit ${s.name}` });
+    const redRange = el('input', { type: 'range', min: '0', max: '100', step: '1', value: '0', 'aria-label': `Rot verstärken ${s.name}` });
+    evRange.addEventListener('input', () => setAdjust(id, 'ev', parseFloat(evRange.value)));
+    redRange.addEventListener('input', () => setAdjust(id, 'red', parseFloat(redRange.value)));
+    const regler = el('div', { class: 'regler' },
+      el('label', { class: 'rl' }, el('span', { class: 'rn', text: 'Helligkeit' }), evRange),
+      el('label', { class: 'rl rot' }, el('span', { class: 'rn' }, el('span', { class: 'dot rot', 'aria-hidden': 'true' }), document.createTextNode('Rot')), redRange));
+
+    if (captioned) wrap.append(el('span', { class: 'tile-cap' }, dots(s.dots), document.createTextNode(s.name)));
+    wrap.append(tile, under, regler);
+    ui.tiles[id] = { wrap, tile, canvas, ring, swatch, btn, evRange, redRange };
+    return wrap;
+  }
+
+  function makeThumb(id) {
+    const t = el('div', { class: 'thumb' });
+    const holder = el('div', { class: 'ph' }, dots(SLOTS[id].dots));
+    const mini = el('span', { class: 'mini', 'aria-hidden': 'true' });
+    t.append(holder, mini, el('span', { class: 'n', text: SLOTS[id].name }));
+    ui.thumbs.push({ id, t, holder, mini, canvas: null });
+    return t;
+  }
+
+  function build() {
+    const basis = $('basis');
+    for (const id of BASE) basis.append(makeTile(id));
+
+    const mixes = $('mixes');
+    for (const row of ROWS) {
+      const id = row.key;
+      const terms = el('div', { class: 'terms', 'aria-label': row.parts.map((p) => SLOTS[p].name).join(' + ') });
+      row.parts.forEach((p, i) => {
+        if (i) terms.append(el('span', { class: 'op', 'aria-hidden': 'true', text: '+' }));
+        terms.append(makeThumb(p));
+      });
+      terms.append(el('span', { class: 'op', 'aria-hidden': 'true', text: '=' }));
+      const input = el('input', { type: 'text', id: 'name-' + id, placeholder: 'Was seht ihr?', autocomplete: 'off', maxlength: '24' });
+      input.addEventListener('input', () => { state.names[id] = input.value.trim(); save(); });
+      ui.names[id] = input;
+      const farbe = el('div', { class: 'farbe' }, el('label', { for: 'name-' + id, text: 'Farbe' }), input);
+      const result = el('div', { class: 'result' }, makeTile(row.result));
+      mixes.append(el('div', { class: 'eq' }, terms, result, farbe));
+    }
+    // Zum Schluss: die weiße LED (ihr Weiß kommt in die Mitte der Farbmischung)
+    const cmpTerms = el('div', { class: 'terms' }, el('p', { class: 'cmp', text: 'Zum Schluss: nur die weiße LED' }));
+    const cmpResult = el('div', { class: 'result' }, makeTile('weiss'));
+    const cmpNote = el('div', { class: 'farbe' }, el('p', { class: 'note', text: 'Vergleicht mit Rot + Grün + Blau. Dieses Weiß kommt in die Mitte eurer Farbmischung.' }));
+    mixes.append(el('div', { class: 'eq' }, cmpTerms, cmpResult, cmpNote));
+
+    $('group').addEventListener('input', (e) => { state.group = e.target.value.trim(); save(); });
+    for (const inp of [$('cam'), $('lib')]) {
+      inp.addEventListener('change', () => {
+        const f = inp.files && inp.files[0];
+        if (f && currentSlot) loadFile(f, currentSlot);
+      });
+    }
+    $('make').addEventListener('click', makeImage);
+    $('reset').addEventListener('click', resetAll);
+    $('close').addEventListener('click', closeSheet);
+    $('download').addEventListener('click', download);
+    $('share').addEventListener('click', share);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+  }
+
+  /* ---------- Fotos laden ---------- */
+  function pick(id, source) {
+    currentSlot = id;
+    const inp = source === 'lib' ? $('lib') : $('cam');
+    inp.value = '';
+    inp.click();
+  }
+
+  function loadFile(file, id) {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const c = cropSquare(img);
+      URL.revokeObjectURL(url);
+      setPhoto(id, c, null, true);
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      toast('Dieses Foto lässt sich nicht öffnen. Nehmt es bitte noch einmal auf.');
+    };
+    img.src = url;
+  }
+
+  function newCanvas() {
+    const c = document.createElement('canvas');
+    c.width = c.height = CROP;
+    return c;
+  }
+  function ctx2d(c) { return c.getContext('2d', { willReadFrequently: true }); }
+
+  function cropSquare(img) {
+    const w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h);
+    const c = newCanvas();
+    ctx2d(c).drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, CROP, CROP);
+    return c;
+  }
+
+  // Startpunkt für das Farbfeld: die farbigste (bzw. bei Weiß die hellste, neutralste) Stelle
+  function autoPoint(c, kind) {
+    const G = 20, cell = CROP / G;
+    const d = ctx2d(c).getImageData(0, 0, CROP, CROP).data;
+    let best = -Infinity, bx = 0.5, by = 0.5;
+    for (let j = 1; j < G - 1; j++) {
+      for (let i = 1; i < G - 1; i++) {
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let y = j * cell; y < (j + 1) * cell; y += 4) {
+          for (let x = i * cell; x < (i + 1) * cell; x += 4) {
+            const k = ((y | 0) * CROP + (x | 0)) * 4;
+            r += d[k]; g += d[k + 1]; b += d[k + 2]; n++;
+          }
+        }
+        r /= n; g /= n; b /= n;
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), chroma = mx - mn;
+        let score = kind === 'neutral' ? mx - 1.5 * chroma : chroma * (0.4 + 0.6 * mx / 255);
+        score *= 1 - 0.35 * Math.hypot((i + 0.5) / G - 0.5, (j + 0.5) / G - 0.5);
+        if (score > best) { best = score; bx = (i + 0.5) / G; by = (j + 0.5) / G; }
+      }
+    }
+    return [bx, by];
+  }
+
+  function sample(c, sx, sy) {
+    const R = Math.round(CROP * 0.04);
+    const cx = Math.round(sx * CROP), cy = Math.round(sy * CROP);
+    const x0 = Math.max(0, cx - R), y0 = Math.max(0, cy - R);
+    const x1 = Math.min(CROP, cx + R), y1 = Math.min(CROP, cy + R);
+    const w = x1 - x0;
+    const d = ctx2d(c).getImageData(x0, y0, w, y1 - y0).data;
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 > R * R) continue;
+        const k = ((y - y0) * w + (x - x0)) * 4;
+        r += d[k]; g += d[k + 1]; b += d[k + 2]; n++;
+      }
+    }
+    return n ? [r / n, g / n, b / n].map(Math.round) : [128, 128, 128];
+  }
+
+  // Bildkorrektur mit zwei Reglern:
+  //  1. Helligkeit: rechnet alle drei Anteile mit demselben Faktor hoch (mit der Lichtmenge, linear) – bei jedem
+  //     Bildpunkt aber nur so weit, bis sein größter Wert 255 erreicht. Der Farbton bleibt dabei erhalten.
+  //  2. Rot (danach, direkt mit den 0–255-Werten): Zuerst werden alle Rotwerte mit demselben Faktor multipliziert,
+  //     bis der hellste Rotwert im Foto 255 erreicht (einzelne Ausreißer, 0,1 % der Bildpunkte, zählen nicht).
+  //     Dreht man weiter, wird zu jedem Rotwert dieselbe Zahl addiert, höchstens bis 255. Ganz rechts ist Rot überall 255.
+  //     Der Regler läuft dabei gleichmäßig: Jeder Schritt hebt Rot um gleich viel an (erst beim hellsten Bildpunkt, dann überall).
+  const TO_LIN = new Float32Array(256);
+  for (let v = 0; v < 256; v++) { const c = v / 255; TO_LIN[v] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  const NL = 4096, TO_SRGB = new Uint8ClampedArray(NL + 1);
+  for (let i = 0; i <= NL; i++) { const l = i / NL; TO_SRGB[i] = Math.round((l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055) * 255); }
+  // Rot-Regler (0–100) → Tabelle neuer Rotwert für jeden alten Rotwert 0–255
+  function redMap(hist, red) {
+    let acc = 0, rmax = 255;
+    for (let v = 255; v >= 0; v--) { acc += hist[v]; if (acc > CROP * CROP * 0.001) { rmax = v; break; } }
+    rmax = Math.max(rmax, 1);
+    const scale = 255 - rmax;               // so weit hebt das Multiplizieren den hellsten Rotwert an
+    const u = (red / 100) * (scale + 255);  // gesamte Anhebung: erst multiplizieren, dann addieren
+    const f = u <= scale ? 1 + u / rmax : 255 / rmax;
+    const a = u <= scale ? 0 : u - scale;
+    const map = new Uint8ClampedArray(256);  // begrenzt von selbst auf 255
+    for (let v = 0; v < 256; v++) map[v] = Math.round(v * f + a);
+    return map;
+  }
+  function applyAdjust(p) {
+    const ctx = ctx2d(p.canvas);
+    if (!p.ev && !p.red) { ctx.drawImage(p.orig, 0, 0); return; }
+    if (!p.px) p.px = ctx2d(p.orig).getImageData(0, 0, CROP, CROP).data;
+    const s = p.px, out = ctx.createImageData(CROP, CROP), d = out.data;
+    const hist = new Uint32Array(256);
+    if (p.ev) {
+      const kb = Math.pow(2, p.ev);
+      for (let i = 0; i < s.length; i += 4) {
+        let r = TO_LIN[s[i]] * kb, g = TO_LIN[s[i + 1]] * kb, b = TO_LIN[s[i + 2]] * kb;
+        const m = Math.max(r, g, b);
+        if (m > 1) { r /= m; g /= m; b /= m; }
+        const R = TO_SRGB[(r * NL) | 0];
+        d[i] = R; d[i + 1] = TO_SRGB[(g * NL) | 0]; d[i + 2] = TO_SRGB[(b * NL) | 0]; d[i + 3] = 255;
+        hist[R]++;
+      }
+    } else {
+      d.set(s);
+      for (let i = 0; i < s.length; i += 4) hist[s[i]]++;
+    }
+    if (p.red > 0) {
+      const map = redMap(hist, p.red);
+      for (let i = 0; i < d.length; i += 4) d[i] = map[d[i]];
+    }
+    ctx.putImageData(out, 0, 0);
+  }
+  function makePhoto(orig, sx, sy, ev, red, data) {
+    const p = { orig, canvas: newCanvas(), ev: ev || 0, red: red || 0, sx, sy, rgb: null, data: data || null, px: null };
+    applyAdjust(p);
+    p.rgb = sample(p.canvas, sx, sy);
+    return p;
+  }
+
+  function setPhoto(id, canvas, pt, persist) {
+    const [sx, sy] = pt || autoPoint(canvas, SLOTS[id].kind);
+    state.photos[id] = makePhoto(canvas, sx, sy, 0, 0, null);
+    renderTile(id); renderThumbs(); renderProgress();
+    if (persist) save();
+  }
+
+  // Reglerbewegungen zusammenfassen: höchstens einmal pro Bildschirmbild neu rechnen
+  const pending = {};
+  function setAdjust(id, key, value) {
+    const p = state.photos[id];
+    if (!p) return;
+    p[key] = value;
+    if (pending[id]) return;
+    pending[id] = requestAnimationFrame(() => {
+      pending[id] = 0;
+      const q = state.photos[id];
+      if (!q) return;
+      applyAdjust(q);
+      q.rgb = sample(q.canvas, q.sx, q.sy);
+      renderTile(id); renderThumbs(); save();
+    });
+  }
+
+  function setPoint(id, ev) {
+    const p = state.photos[id];
+    if (!p) return;
+    const r = ev.currentTarget.getBoundingClientRect();
+    p.sx = Math.min(0.96, Math.max(0.04, (ev.clientX - r.left) / r.width));
+    p.sy = Math.min(0.96, Math.max(0.04, (ev.clientY - r.top) / r.height));
+    p.rgb = sample(p.canvas, p.sx, p.sy);
+    renderTile(id); renderThumbs(); save();
+  }
+
+  /* ---------- Anzeige ---------- */
+  function renderTile(id) {
+    const t = ui.tiles[id], p = state.photos[id];
+    t.tile.classList.toggle('filled', !!p);
+    t.wrap.classList.toggle('has', !!p);
+    if (p) {
+      ctx2d(t.canvas).drawImage(p.canvas, 0, 0);
+      t.ring.style.left = p.sx * 100 + '%';
+      t.ring.style.top = p.sy * 100 + '%';
+      t.swatch.style.background = rgbCss(p.rgb);
+      t.btn.textContent = 'neu aufnehmen';
+      t.evRange.value = p.ev;
+      t.redRange.value = p.red;
+    } else {
+      t.swatch.style.background = 'transparent';
+      t.btn.textContent = 'aus Fotos wählen';
+      t.evRange.value = 0;
+      t.redRange.value = 0;
+    }
+  }
+
+  function renderThumbs() {
+    for (const th of ui.thumbs) {
+      const p = state.photos[th.id];
+      if (p) {
+        if (!th.canvas) {
+          th.canvas = el('canvas', { width: 156, height: 156, role: 'img', 'aria-label': 'Foto ' + SLOTS[th.id].name });
+          th.holder.replaceWith(th.canvas);
+        }
+        th.canvas.getContext('2d').drawImage(p.canvas, 0, 0, 156, 156);
+        th.mini.style.background = rgbCss(p.rgb);
+      } else {
+        if (th.canvas) { th.canvas.replaceWith(th.holder); th.canvas = null; }
+        th.mini.style.background = 'transparent';
+      }
+    }
+  }
+
+  function renderProgress() {
+    const n = REQUIRED.filter((id) => state.photos[id]).length;
+    const all = REQUIRED.length;
+    $('progress').innerHTML = `<span class="pl">${n} von ${all} Fotos</span><span class="ps">${n}/${all} Fotos</span>`;
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 4500);
+  }
+
+  /* ---------- Speichern auf dem Tablet (übersteht ein Neuladen der Seite) ---------- */
+  let saveTimer;
+  function save() { clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 300); }
+  function doSave() {
+    try {
+      const photos = {};
+      for (const [id, p] of Object.entries(state.photos)) {
+        if (!p.data) p.data = p.orig.toDataURL('image/jpeg', 0.85);
+        photos[id] = { img: p.data, sx: p.sx, sy: p.sy, ev: p.ev, red: p.red };
+      }
+      localStorage.setItem(STORE, JSON.stringify({ group: state.group, names: state.names, photos }));
+    } catch (e) { /* Speicher nicht verfügbar – die App läuft trotzdem */ }
+  }
+  function restore() {
+    let data = null;
+    try { data = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { data = null; }
+    if (!data) return;
+    state.group = data.group || '';
+    $('group').value = state.group;
+    for (const id of MIX) {
+      state.names[id] = (data.names && data.names[id]) || '';
+      ui.names[id].value = state.names[id];
+    }
+    for (const [id, p] of Object.entries(data.photos || {})) {
+      if (!SLOTS[id] || !p || !p.img) continue;
+      const img = new Image();
+      img.onload = () => {
+        const c = newCanvas();
+        ctx2d(c).drawImage(img, 0, 0, CROP, CROP);
+        state.photos[id] = makePhoto(c, p.sx, p.sy, p.ev || 0, p.red || 0, p.img);
+        renderTile(id); renderThumbs(); renderProgress();
+      };
+      img.src = p.img;
+    }
+  }
+  function resetAll() {
+    if (!window.confirm('Alle Fotos und Eingaben löschen?')) return;
+    state.group = ''; state.names = {}; state.photos = {};
+    try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
+    $('group').value = '';
+    for (const id of MIX) ui.names[id].value = '';
+    for (const id of Object.keys(SLOTS)) renderTile(id);
+    renderThumbs(); renderProgress();
+  }
+
+  /* ---------- Bild erstellen ---------- */
+  const FONT = '"Avenir Next", Avenir, "Segoe UI", Helvetica, Arial, sans-serif';
+  const font = (w, s) => `${w} ${s}px ${FONT}`;
+  const INK = '#1b1d21', MUTED = '#5f6672';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function fitText(ctx, text, maxW, weight, size) {
+    let s = size;
+    ctx.font = font(weight, s);
+    while (ctx.measureText(text).width > maxW && s > 16) { s -= 2; ctx.font = font(weight, s); }
+  }
+  const lum = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  const DOTCOL = { rot: '#ff3b30', gruen: '#34c759', blau: '#4d7cff', weiss: '#ffffff' };
+
+  function drawTile(ctx, id, x, y, T, label, strong, note) {
+    const p = state.photos[id];
+    ctx.save();
+    roundRect(ctx, x, y, T, T, 18);
+    ctx.clip();
+    if (p) {
+      ctx.drawImage(p.canvas, x, y, T, T);
+    } else {
+      ctx.fillStyle = '#eef0f2'; ctx.fillRect(x, y, T, T);
+      ctx.fillStyle = '#8a919c'; ctx.font = font(500, 26); ctx.textAlign = 'center';
+      ctx.fillText('kein Foto', x + T / 2, y + T / 2 + 9);
+    }
+    ctx.restore();
+    if (p) {   // markierte Stelle
+      const rx = x + p.sx * T, ry = y + p.sy * T;
+      ctx.beginPath(); ctx.arc(rx, ry, 13, 0, Math.PI * 2);
+      ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.stroke();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#ffffff'; ctx.stroke();
+    }
+    const sy = y + T + 14;
+    roundRect(ctx, x, sy, T, 26, 8);
+    ctx.fillStyle = p ? rgbCss(p.rgb) : '#f4f5f6'; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.stroke();
+
+    ctx.fillStyle = strong && label === '?' ? '#9aa0a8' : INK;
+    ctx.textAlign = 'center';
+    fitText(ctx, label, T + 50, strong ? 600 : 500, 34);
+    ctx.fillText(label, x + T / 2, sy + 26 + 46);
+    if (note) {
+      ctx.fillStyle = MUTED; ctx.font = font(500, 24);
+      ctx.fillText(note, x + T / 2, sy + 26 + 82);
+    }
+  }
+
+  function drawDotLabel(ctx, dotsList, text, x, y) {   // links ausgerichtet: Punkte + Text
+    let cx = x;
+    for (const d of dotsList) {
+      ctx.beginPath(); ctx.arc(cx + 9, y - 11, 9, 0, Math.PI * 2);
+      ctx.fillStyle = DOTCOL[d]; ctx.fill();
+      if (d === 'weiss') { ctx.lineWidth = 1.5; ctx.strokeStyle = '#8b919b'; ctx.stroke(); }
+      cx += 22;
+    }
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(text, cx + 6, y);
+  }
+
+  function buildImage() {
+    const W = 1600, P = 80, T = 230, O = 92;
+    const ROW = T + 14 + 26 + 72 + 34;
+    const HEAD = 250;
+    const hasWhite = !!state.photos.weiss;
+    const VENN = 880;
+    const H = HEAD + ROWS.length * ROW + (hasWhite ? ROW : 0) + VENN;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+
+    // Kopf
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 66);
+    ctx.fillText('Lichtfarben mischen', P, 124);
+    ctx.font = font(500, 32); ctx.fillStyle = MUTED;
+    ctx.fillText(state.group ? state.group : 'Gruppe: ________________', P, 182);
+    ctx.textAlign = 'right';
+    ctx.fillText(new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), W - P, 182);
+    ctx.fillStyle = '#e4e6e9'; ctx.fillRect(P, 214, W - 2 * P, 2);
+
+    // Gleichungen
+    const blockW = 4 * T + 3 * O;                       // breiteste Zeile: drei Fotos + Ergebnis
+    const xRes = (W + blockW) / 2 - T;
+    let y = HEAD + 10;
+    for (const row of ROWS) {
+      const parts = row.parts, n = parts.length;
+      parts.forEach((pid, i) => {
+        const x = xRes - O - (n - i) * T - (n - 1 - i) * O;
+        drawTile(ctx, pid, x, y, T, SLOTS[pid].name, false);
+        ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(400, 78);
+        ctx.fillText(i < n - 1 ? '+' : '=', x + T + O / 2, y + T / 2 + 27);
+      });
+      drawTile(ctx, row.result, xRes, y, T, state.names[row.key] || '?', true);
+      y += ROW;
+    }
+    if (hasWhite) {
+      ctx.fillStyle = MUTED; ctx.textAlign = 'right'; ctx.font = font(500, 32);
+      ctx.fillText('Zum Vergleich: nur die weiße LED', xRes - 40, y + T / 2 + 11);
+      drawTile(ctx, 'weiss', xRes, y, T, 'Weiß (LED)', false);
+      y += ROW;
+    }
+
+    // Darstellung der additiven Farbmischung aus den markierten Stellen
+    ctx.fillStyle = '#e4e6e9'; ctx.fillRect(P, y - 10, W - 2 * P, 2);
+    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 44);
+    ctx.fillText('Eure additive Farbmischung', P, y + 62);
+    ctx.font = font(500, 28); ctx.fillStyle = MUTED;
+    ctx.fillText(hasWhite ? 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos, die Mitte das Licht der weißen LED.'
+                          : 'Jede Fläche zeigt die Farbe an der markierten Stelle eures Fotos.', P, y + 106);
+    drawVenn(ctx, W / 2, y + 150 + 330);
+    return c;
+  }
+
+  function drawVenn(ctx, cx, cy) {
+    const r = 240, d = 222, h = d * Math.sqrt(3) / 2;
+    const C = [[cx - d / 2, cy - h / 3], [cx + d / 2, cy - h / 3], [cx, cy + 2 * h / 3]];   // rot, grün, blau
+    const x0 = Math.floor(cx - d / 2 - r - 2), y0 = Math.floor(cy - h / 3 - r - 2);
+    const w = Math.ceil(d + 2 * r + 4), hh = Math.ceil(h + 2 * r + 4);
+    // Mitte: Weiß der weißen LED (eindeutiger als das gemischte Weiß); ohne dieses Foto das gemischte Weiß
+    const regionId = { 1: 'rot', 2: 'gruen', 4: 'blau', 3: 'rg', 5: 'rb', 6: 'gb', 7: state.photos.weiss ? 'weiss' : 'rgb' };
+    const nameKey = { 3: 'rg', 5: 'rb', 6: 'gb', 7: 'rgb' };
+    const col = {}, sum = {};
+    for (const [k, id] of Object.entries(regionId)) {
+      const p = state.photos[id];
+      col[k] = p ? p.rgb : [236, 238, 240];
+      sum[k] = [0, 0, 0];
+    }
+    const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = hh;
+    const tctx = tmp.getContext('2d');
+    const im = tctx.createImageData(w, hh);
+    for (let j = 0; j < hh; j++) {
+      for (let i = 0; i < w; i++) {
+        const X = x0 + i + 0.5, Y = y0 + j + 0.5;
+        let m = 0;
+        C.forEach(([a, b], k) => { if ((X - a) ** 2 + (Y - b) ** 2 <= r * r) m |= 1 << k; });
+        if (!m) continue;
+        const q = (j * w + i) * 4, c = col[m];
+        im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
+        sum[m][0] += X; sum[m][1] += Y; sum[m][2]++;
+      }
+    }
+    tctx.putImageData(im, 0, 0);
+    ctx.drawImage(tmp, x0, y0);
+    ctx.lineWidth = 3; ctx.strokeStyle = INK;
+    for (const [a, b] of C) { ctx.beginPath(); ctx.arc(a, b, r, 0, Math.PI * 2); ctx.stroke(); }
+
+    const label = (k) => (nameKey[k] ? (state.names[nameKey[k]] || '?') : SLOTS[regionId[k]].name);
+    ctx.textAlign = 'center';
+    for (const k of Object.keys(regionId)) {
+      const [sx, sy, n] = sum[k];
+      if (!n) continue;
+      const t = label(k);
+      fitText(ctx, t, ['3', '5', '6'].includes(k) ? 128 : (k === '7' ? 150 : 200), 600, 32);
+      ctx.fillStyle = lum(col[k]) > 0.5 ? INK : '#ffffff';
+      ctx.fillText(t, sx / n, sy / n + 11);
+    }
+  }
+
+  let current = null;
+  function makeImage() {
+    const missing = REQUIRED.filter((id) => !state.photos[id]).map((id) => SLOTS[id].name);
+    const c = buildImage();
+    c.toBlob((blob) => {
+      if (!blob) { toast('Das Bild konnte nicht erstellt werden. Versucht es noch einmal.'); return; }
+      if (current) URL.revokeObjectURL(current.url);
+      const now = new Date();
+      const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const slug = (state.group || 'Gruppe').normalize('NFKD').replace(/[^\w-]+/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 30) || 'Gruppe';
+      const name = `Lichtfarben_${slug}_${day}.png`;
+      let file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) { file = null; }
+      current = { blob, file, name, url: URL.createObjectURL(blob) };
+      $('preview').src = current.url;
+      const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+      $('share').hidden = !canShare;
+      const warn = $('missing');
+      warn.hidden = !missing.length;
+      warn.textContent = missing.length ? 'Es fehlen noch Fotos: ' + missing.join(', ') + '.' : '';
+      $('sheet').hidden = false;
+      document.body.style.overflow = 'hidden';
+      $('close').focus();
+    }, 'image/png');
+  }
+  function closeSheet() {
+    $('sheet').hidden = true;
+    document.body.style.overflow = '';
+    $('make').focus();
+  }
+  function share() {
+    if (!current || !current.file) return;
+    navigator.share({ files: [current.file], title: 'Lichtfarben mischen' }).catch(() => { /* abgebrochen */ });
+  }
+  function download() {
+    if (!current) return;
+    const a = el('a', { href: current.url, download: current.name });
+    document.body.append(a); a.click(); a.remove();
+  }
+
+  build();
+  for (const id of Object.keys(SLOTS)) renderTile(id);
+  renderThumbs(); renderProgress();
+  restore();
+})();
+</script>
+</body>
+</html>
