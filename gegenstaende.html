@@ -98,8 +98,30 @@
   }
   .obs:active { transform: translateY(1px); }
   .obs .c { width: 22px; height: 22px; border-radius: 50%; flex: none; border: 2px dashed #5a606a; }
-  .obs[data-v="farbig"] .c, .obs[data-v="schwarz"] .c { border-style: solid; }
-  .obs[data-v="schwarz"] .c { background: #000; border-color: #6b717b; }
+  .obs:not([data-v=""]) .c { border-style: solid; }
+  .obs[data-v="schwarz"] .c { background: #000; border-color: #6b717b !important; }
+  .obs[aria-expanded="true"] { border-color: var(--wall); }
+
+  /* Farbauswahl für ein Beobachtungsfeld */
+  .picker {
+    position: absolute; z-index: 8; width: min(380px, calc(100vw - 24px));
+    background: var(--panel); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .45);
+  }
+  .picker[hidden] { display: none; }
+  .picker-h { font-weight: 600; margin: 0 2px 10px; }
+  .picker-h .q { display: block; color: var(--muted); font-weight: 400; font-size: 15px; }
+  .opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .opt {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 64px;
+    background: transparent; border: 1.5px solid var(--line); border-radius: 12px; padding: 6px 2px; font-size: 15px;
+  }
+  .opt .dot { width: 22px; height: 22px; }
+  .opt .dot.schwarz { background: #000; box-shadow: inset 0 0 0 1.5px #6b717b; }
+  .opt[aria-pressed="true"] { background: var(--wall); color: var(--ink); border-color: var(--wall); font-weight: 600; }
+  .opt:active { transform: translateY(1px); }
+  .picker-foot { display: flex; justify-content: flex-end; min-height: 8px; }
+  .picker-foot .quiet { font-size: 15px; padding: 8px 2px 0; }
   .obs .w { font-weight: 600; }
   .obs[data-v=""] .w { color: #6f7680; font-weight: 400; }
 
@@ -189,7 +211,7 @@
     <p class="hint">Stellt nur diesen Baum in die Box. Fotografiert ihn bei weißem Licht mit offenem Deckel, dann mit geschlossenem Deckel bei rotem, grünem und blauem Licht. Haltet das iPad dabei quer.</p>
     <div class="fotos" id="fotos-1"></div>
     <h3 id="h-obs-1">Wie sehen die Kugeln aus?</h3>
-    <p class="hint">Schaut dafür mit dem Auge in die Box, nicht nur auf das Foto. Tippt so oft auf ein Feld, bis es zeigt, was ihr seht.</p>
+    <p class="hint">Schaut dafür mit dem Auge in die Box, nicht nur auf das Foto. Tippt auf ein Feld und wählt die Farbe, die ihr seht.</p>
     <table id="obs-1" aria-labelledby="h-obs-1"></table>
     <h3 id="h-refl-1">Welches Licht werfen die Kugeln zurück?</h3>
     <p class="hint">Wählt für jede Kugel alle Lichtfarben aus, die sie zurückwirft.</p>
@@ -201,7 +223,7 @@
     <p class="hint">Stellt den zweiten Baum neben den ersten und macht die vier Fotos noch einmal.</p>
     <div class="fotos" id="fotos-2"></div>
     <h3 id="h-obs-2">Wie sehen die neuen Kugeln aus?</h3>
-    <p class="hint">Tippt wieder so oft auf ein Feld, bis es zeigt, was ihr seht.</p>
+    <p class="hint">Tippt wieder auf ein Feld und wählt die Farbe, die ihr seht.</p>
     <table id="obs-2" aria-labelledby="h-obs-2"></table>
     <h3 id="h-refl-2">Welches Licht werfen die neuen Kugeln zurück?</h3>
     <p class="hint">Wählt wieder alle Lichtfarben aus, die die Kugel zurückwirft.</p>
@@ -209,7 +231,7 @@
   </section>
 </div>
 
-<div class="bar">
+<div class="bar" id="bar">
   <div class="wrap">
     <p class="progress" id="progress" aria-live="polite"></p>
     <button type="button" class="quiet" id="reset">Neu beginnen</button>
@@ -231,6 +253,12 @@
     </div>
     <p class="small">Klappt das Sichern nicht? Haltet das Bild lange gedrückt und wählt „Zu Fotos hinzufügen“.</p>
   </div>
+</div>
+
+<div class="picker" id="picker" hidden role="dialog" aria-labelledby="picker-h">
+  <p class="picker-h" id="picker-h"><span id="picker-t"></span><span class="q">Welche Farbe seht ihr?</span></p>
+  <div class="opts" id="opts"></div>
+  <div class="picker-foot"><button type="button" class="quiet" id="clear">Feld leeren</button></div>
 </div>
 
 <p class="toast" id="toast" hidden role="status"></p>
@@ -256,9 +284,12 @@
   const FARBIG = ['rot', 'gruen', 'blau'];
   const LNAME = Object.fromEntries(LIGHTS.map((L) => [L.id, L.name]));   // „Rotes Licht“ …
   const IM = { rot: 'roten', gruen: 'grünen', blau: 'blauen' };          // „im roten Licht“
-  const WORT = { rot: 'rot', gruen: 'grün', blau: 'blau' };              // so sieht eine helle Kugel darin aus
   const NAME = { rot: 'Rot', gruen: 'Grün', blau: 'Blau' };
   const KUGEL = { rot: 'Rot', gruen: 'Grün', blau: 'Blau', cyan: 'Cyan', magenta: 'Magenta', gelb: 'Gelb' };
+  // Auswahl beim Beobachten: alle Farben, die die SuS kennen, dazu Schwarz – die App gibt das Ergebnis nicht vor
+  const FARBEN = ['rot', 'gruen', 'blau', 'gelb', 'cyan', 'magenta', 'schwarz'];
+  const FWORT = { rot: 'rot', gruen: 'grün', blau: 'blau', gelb: 'gelb', cyan: 'cyan', magenta: 'magenta', schwarz: 'schwarz' };
+  const SCHWARZ = '#111317';
   // Schritt 1: nur der Baum mit den Grundfarben. Schritt 2: der zweite Baum kommt dazu.
   // Reihenfolge in Schritt 2: jede Mischfarbe steht in der Zeile ihrer Gegenfarbe aus Schritt 1
   // (Cyan ↔ Rot, Magenta ↔ Grün, Gelb ↔ Blau) – die Tabellen zeigen dann genau das Gegenteil voneinander.
@@ -270,10 +301,11 @@
   const SLOTS = STEPS.flatMap((s) => LIGHTS.map((L) => ({ id: `${s.n}-${L.id}`, step: s.n, L })));
   const FELDER = ALLE.length * FARBIG.length;
 
-  // photos[slot] = { orig, data };  obs[kugel][licht] = 'farbig' | 'schwarz';  refl[kugel] = ['rot', …]
+  // photos[slot] = { orig, data };  obs[kugel][licht] = eine der FARBEN;  refl[kugel] = ['rot', …]
   const state = { group: '', photos: {}, obs: {}, refl: {} };
-  const ui = { tiles: {}, obs: {}, chips: {} };
+  const ui = { tiles: {}, obs: {}, chips: {}, opts: {} };
   let currentSlot = null;
+  let offen = null;            // gerade geöffnetes Feld: { k, l }
 
   const $ = (id) => document.getElementById(id);
   function el(tag, attrs = {}, ...kids) {
@@ -330,9 +362,9 @@
       const tr = el('tr', {}, el('th', { class: 'ball', scope: 'row' }, kugelLabel(k)));
       ui.obs[k] = {};
       for (const l of FARBIG) {
-        const b = el('button', { type: 'button', class: 'obs', 'data-v': '' },
+        const b = el('button', { type: 'button', class: 'obs', 'data-v': '', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' },
           el('span', { class: 'c', 'aria-hidden': 'true' }), el('span', { class: 'w' }));
-        b.addEventListener('click', () => cycleObs(k, l));
+        b.addEventListener('click', () => (offen && offen.k === k && offen.l === l ? closePicker(true) : openPicker(k, l)));
         ui.obs[k][l] = b;
         tr.append(el('td', {}, b));
       }
@@ -373,6 +405,20 @@
         if (file && currentSlot) loadFile(file, currentSlot);
       });
     }
+    for (const f of FARBEN) {
+      const o = el('button', { type: 'button', class: 'opt', 'aria-pressed': 'false' }, dot(f === 'schwarz' ? SCHWARZ : COL[f], f === 'schwarz' ? 'schwarz' : ''), FWORT[f]);
+      o.addEventListener('click', () => choose(f));
+      ui.opts[f] = o;
+      $('opts').append(o);
+    }
+    $('clear').addEventListener('click', () => choose(''));
+    document.addEventListener('pointerdown', (e) => {
+      if (!offen) return;
+      if ($('picker').contains(e.target) || ui.obs[offen.k][offen.l].contains(e.target)) return;
+      closePicker(false);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && offen) closePicker(true); });
+    window.addEventListener('resize', () => { if (offen) placePicker(); });
     $('make').addEventListener('click', makeImage);
     $('reset').addEventListener('click', resetAll);
     $('close').addEventListener('click', closeSheet);
@@ -422,12 +468,45 @@
   }
 
   /* ---------- Beobachtung und Auswertung ---------- */
-  const NEXT = { '': 'farbig', farbig: 'schwarz', schwarz: '' };
-  function cycleObs(k, l) {
+  function openPicker(k, l) {
+    if (offen) closePicker(false);
+    offen = { k, l };
+    const v = (state.obs[k] || {})[l] || '';
+    $('picker-t').textContent = `${KUGEL[k]} im ${IM[l]} Licht`;
+    for (const f of FARBEN) ui.opts[f].setAttribute('aria-pressed', f === v ? 'true' : 'false');
+    $('clear').hidden = !v;
+    ui.obs[k][l].setAttribute('aria-expanded', 'true');
+    $('picker').hidden = false;
+    placePicker();
+    (v ? ui.opts[v] : ui.opts[FARBEN[0]]).focus({ preventScroll: true });
+  }
+  // unter dem Feld öffnen, bei zu wenig Platz darüber; immer ganz im Bild und über der Leiste unten
+  function placePicker() {
+    const p = $('picker'), b = ui.obs[offen.k][offen.l].getBoundingClientRect();
+    const pw = p.offsetWidth, ph = p.offsetHeight, vw = document.documentElement.clientWidth;
+    const unten = window.innerHeight - $('bar').offsetHeight - 10;
+    let left = b.left + b.width / 2 - pw / 2;
+    left = Math.max(12, Math.min(left, vw - pw - 12));
+    let top = b.bottom + 8;
+    if (top + ph > unten && b.top - 8 - ph > 8) top = b.top - 8 - ph;
+    p.style.left = `${left + window.scrollX}px`;
+    p.style.top = `${top + window.scrollY}px`;
+  }
+  function closePicker(fokus) {
+    if (!offen) return;
+    const b = ui.obs[offen.k][offen.l];
+    b.setAttribute('aria-expanded', 'false');
+    $('picker').hidden = true;
+    offen = null;
+    if (fokus) b.focus({ preventScroll: true });
+  }
+  function choose(f) {
+    if (!offen) return;
+    const { k, l } = offen;
     const o = state.obs[k] || (state.obs[k] = {});
-    const v = NEXT[o[l] || ''];
-    if (v) o[l] = v; else delete o[l];
+    if (f) o[l] = f; else delete o[l];
     renderObs(); renderProgress(); save();
+    closePicker(true);
   }
   function toggleRefl(k, l) {
     const set = new Set(state.refl[k] || []);
@@ -448,11 +527,12 @@
     for (const k of ALLE) {
       for (const l of FARBIG) {
         const b = ui.obs[k][l], v = (state.obs[k] || {})[l] || '';
+        const farbe = v && v !== 'schwarz' ? COL[v] : '';
         b.dataset.v = v;
-        b.querySelector('.c').style.background = v === 'farbig' ? COL[l] : '';
-        b.querySelector('.c').style.borderColor = v === 'farbig' ? COL[l] : '';
-        b.querySelector('.w').textContent = v === 'farbig' ? WORT[l] : v === 'schwarz' ? 'schwarz' : '–';
-        b.setAttribute('aria-label', `${KUGEL[k]} im ${IM[l]} Licht: ${v === 'farbig' ? WORT[l] : v === 'schwarz' ? 'schwarz' : 'noch offen'}`);
+        b.querySelector('.c').style.background = farbe;
+        b.querySelector('.c').style.borderColor = farbe;
+        b.querySelector('.w').textContent = v ? FWORT[v] : '–';
+        b.setAttribute('aria-label', `${KUGEL[k]} im ${IM[l]} Licht: ${v ? FWORT[v] : 'noch offen'}`);
       }
     }
   }
@@ -505,11 +585,13 @@
     if (!data) return;
     state.group = data.group || '';
     $('group').value = state.group;
-    const ok = (v) => v === 'farbig' || v === 'schwarz';
     for (const k of ALLE) {
       const o = (data.obs || {})[k] || {};
       state.obs[k] = {};
-      for (const l of FARBIG) if (ok(o[l])) state.obs[k][l] = o[l];
+      for (const l of FARBIG) {
+        const v = o[l] === 'farbig' ? l : o[l];         // alte Einträge: „farbig“ hieß „in der Lichtfarbe“
+        if (FARBEN.includes(v)) state.obs[k][l] = v;
+      }
       const r = (data.refl || {})[k];
       state.refl[k] = Array.isArray(r) ? FARBIG.filter((l) => r.includes(l)) : [];
     }
@@ -528,6 +610,7 @@
   }
   function resetAll() {
     if (!window.confirm('Alle Fotos und Eingaben löschen?')) return;
+    closePicker(false);
     state.group = ''; state.photos = {}; state.obs = {}; state.refl = {};
     try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
     $('group').value = '';
@@ -632,8 +715,8 @@
         dotWord(ctx, P, cy, 16, COL[k], 'rgba(0,0,0,.18)', KUGEL[k], INK, font(600, 36), 'left');
         FARBIG.forEach((l, i) => {
           const v = (state.obs[k] || {})[l];
-          if (v === 'farbig') dotWord(ctx, mid(i + 1), cy, 22, COL[l], 'rgba(0,0,0,.18)', WORT[l], INK, font(500, 32), 'center');
-          else if (v === 'schwarz') dotWord(ctx, mid(i + 1), cy, 22, '#111317', null, 'schwarz', INK, font(500, 32), 'center');
+          if (v === 'schwarz') dotWord(ctx, mid(i + 1), cy, 22, SCHWARZ, null, 'schwarz', INK, font(500, 32), 'center');
+          else if (v) dotWord(ctx, mid(i + 1), cy, 22, COL[v], 'rgba(0,0,0,.18)', FWORT[v], INK, font(500, 32), 'center');
           else dotWord(ctx, mid(i + 1), cy, 22, null, '#b5bac2', '?', '#9aa0a8', font(500, 32), 'center', true);
         });
         if (hasRefl) {
