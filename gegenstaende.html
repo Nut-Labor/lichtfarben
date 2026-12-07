@@ -54,7 +54,9 @@
   .group input { flex: 1 1 260px; max-width: 420px; }
 
   section { margin: 0 0 44px; }
-  h2 { font-size: 23px; line-height: 1.2; font-weight: 600; margin: 0 0 4px; }
+  section.step + section.step { border-top: 1px solid #2c3037; padding-top: 36px; }
+  h2 { font-size: 25px; line-height: 1.2; font-weight: 600; margin: 0 0 4px; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 600; margin: 34px 0 4px; }
   .hint { color: var(--muted); margin-bottom: 18px; max-width: 64ch; }
 
   /* Fotokacheln (Querformat 4 : 3) */
@@ -73,11 +75,7 @@
   .tile:not(.filled) canvas { visibility: hidden; }
   .tile-cap { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
   .tile-cap .zus { font-weight: 400; color: var(--muted); }
-  .under { display: flex; align-items: center; gap: 10px; min-height: 36px; }
-  .hell { flex: 1; display: flex; align-items: center; gap: 8px; color: var(--muted); min-width: 0; }
-  .hell svg { flex: none; }
-  .hell input[type=range] { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--wall); }
-  .tile-wrap:not(.has) .hell { visibility: hidden; }
+  .under { display: flex; justify-content: flex-end; min-height: 32px; }
   .small-btn {
     background: none; border: 0; padding: 6px 2px; color: var(--muted); font-size: 15px;
     text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
@@ -92,7 +90,6 @@
   thead th { color: var(--muted); font-size: 15px; font-weight: 600; padding: 0 2px 2px; }
   thead th .lab { display: inline-flex; align-items: center; gap: 7px; }
   col.c-ball { width: 25%; }
-  tr.grp th { color: var(--muted); font-size: 15px; padding: 14px 2px 0; }
   th.ball { white-space: nowrap; }
   th.ball .lab { display: inline-flex; align-items: center; gap: 9px; }
   .obs {
@@ -179,7 +176,7 @@
 <div class="wrap">
   <header class="head">
     <h1>Beleuchtete Gegenstände</h1>
-    <p class="lead">Fotografiert die beiden Weihnachtsbäume bei weißem, rotem, grünem und blauem Licht. Tragt dann ein, wie jede Kugel im farbigen Licht aussieht. Zum Schluss erstellt ihr daraus ein Bild.</p>
+    <p class="lead">Untersucht zuerst den Baum mit der roten, grünen und blauen Kugel. Danach stellt ihr den zweiten Baum dazu. Zum Schluss erstellt ihr aus euren Fotos und Einträgen ein Bild.</p>
   </header>
 
   <div class="group">
@@ -187,22 +184,28 @@
     <input type="text" id="group" placeholder="Namen oder Gruppennummer" autocomplete="off" maxlength="40">
   </div>
 
-  <section aria-labelledby="h-fotos">
-    <h2 id="h-fotos">Fotos</h2>
-    <p class="hint">Das weiße Licht fotografiert ihr bei offenem Deckel, die drei farbigen Lichter bei geschlossenem Deckel. Haltet das iPad dabei quer. Ist ein Foto dunkler, als ihr es mit dem Auge seht, zieht es mit dem Regler heller.</p>
-    <div class="fotos" id="fotos"></div>
-  </section>
-
-  <section aria-labelledby="h-obs">
-    <h2 id="h-obs">Wie sehen die Kugeln aus?</h2>
+  <section class="step" aria-labelledby="h-s1">
+    <h2 id="h-s1">Schritt 1: Baum mit Rot, Grün und Blau</h2>
+    <p class="hint">Stellt nur diesen Baum in die Box. Fotografiert ihn bei weißem Licht mit offenem Deckel, dann mit geschlossenem Deckel bei rotem, grünem und blauem Licht. Haltet das iPad dabei quer.</p>
+    <div class="fotos" id="fotos-1"></div>
+    <h3 id="h-obs-1">Wie sehen die Kugeln aus?</h3>
     <p class="hint">Schaut dafür mit dem Auge in die Box, nicht nur auf das Foto. Tippt so oft auf ein Feld, bis es zeigt, was ihr seht.</p>
-    <table id="obs" aria-describedby="h-obs"></table>
+    <table id="obs-1" aria-labelledby="h-obs-1"></table>
+    <h3 id="h-refl-1">Welches Licht werfen die Kugeln zurück?</h3>
+    <p class="hint">Wählt für jede Kugel alle Lichtfarben aus, die sie zurückwirft.</p>
+    <table id="refl-1" aria-labelledby="h-refl-1"></table>
   </section>
 
-  <section aria-labelledby="h-refl">
-    <h2 id="h-refl">Welches Licht werfen die Kugeln zurück?</h2>
-    <p class="hint">Wählt für jede Kugel alle Lichtfarben aus, die sie zurückwirft.</p>
-    <table id="refl" aria-describedby="h-refl"></table>
+  <section class="step" aria-labelledby="h-s2">
+    <h2 id="h-s2">Schritt 2: Baum mit Cyan, Magenta und Gelb dazustellen</h2>
+    <p class="hint">Stellt den zweiten Baum neben den ersten und macht die vier Fotos noch einmal.</p>
+    <div class="fotos" id="fotos-2"></div>
+    <h3 id="h-obs-2">Wie sehen die neuen Kugeln aus?</h3>
+    <p class="hint">Tippt wieder so oft auf ein Feld, bis es zeigt, was ihr seht.</p>
+    <table id="obs-2" aria-labelledby="h-obs-2"></table>
+    <h3 id="h-refl-2">Welches Licht werfen die neuen Kugeln zurück?</h3>
+    <p class="hint">Wählt wieder alle Lichtfarben aus, die die Kugel zurückwirft.</p>
+    <table id="refl-2" aria-labelledby="h-refl-2"></table>
   </section>
 </div>
 
@@ -241,7 +244,7 @@
 
   // Alles bleibt auf dem Tablet: Fotos werden nur im Browser verarbeitet und nirgends hochgeladen.
   const CW = 800, CH = 600;               // Fotos werden quer auf 800 × 600 px (4 : 3) zugeschnitten
-  const STORE = 'gegenstaende-v1';        // eigener Speicher, getrennt von der Lichtfarben-App
+  const STORE = 'gegenstaende-v2';        // eigener Speicher (Aufbau in zwei Schritten)
   const COL = { weiss: '#ffffff', rot: '#ff3b30', gruen: '#34c759', blau: '#4d7cff',
                 cyan: '#19c3e6', magenta: '#e0218a', gelb: '#ffd60a' };
   const LIGHTS = [
@@ -255,19 +258,19 @@
   const IM = { rot: 'roten', gruen: 'grünen', blau: 'blauen' };          // „im roten Licht“
   const WORT = { rot: 'rot', gruen: 'grün', blau: 'blau' };              // so sieht eine helle Kugel darin aus
   const NAME = { rot: 'Rot', gruen: 'Grün', blau: 'Blau' };
-  // Reihenfolge wie auf den Bäumen gedacht: Cyan gehört zu Rot, Magenta zu Grün, Gelb zu Blau
-  // (jede Mischfarbe neben der Grundfarbe, die ihr fehlt)
-  const KUGELN = [
-    { id: 'rot',     name: 'Rot',     baum: 1 },
-    { id: 'gruen',   name: 'Grün',    baum: 1 },
-    { id: 'blau',    name: 'Blau',    baum: 1 },
-    { id: 'cyan',    name: 'Cyan',    baum: 2 },
-    { id: 'magenta', name: 'Magenta', baum: 2 },
-    { id: 'gelb',    name: 'Gelb',    baum: 2 },
+  const KUGEL = { rot: 'Rot', gruen: 'Grün', blau: 'Blau', cyan: 'Cyan', magenta: 'Magenta', gelb: 'Gelb' };
+  // Schritt 1: nur der Baum mit den Grundfarben. Schritt 2: der zweite Baum kommt dazu.
+  // Reihenfolge in Schritt 2: jede Mischfarbe steht in der Zeile ihrer Gegenfarbe aus Schritt 1
+  // (Cyan ↔ Rot, Magenta ↔ Grün, Gelb ↔ Blau) – die Tabellen zeigen dann genau das Gegenteil voneinander.
+  const STEPS = [
+    { n: 1, bild: 'Schritt 1: Baum mit Rot, Grün und Blau', kugeln: ['rot', 'gruen', 'blau'] },
+    { n: 2, bild: 'Schritt 2: Baum mit Cyan, Magenta und Gelb dazugestellt', kugeln: ['cyan', 'magenta', 'gelb'] },
   ];
-  const FELDER = KUGELN.length * FARBIG.length;
+  const ALLE = STEPS.flatMap((s) => s.kugeln);
+  const SLOTS = STEPS.flatMap((s) => LIGHTS.map((L) => ({ id: `${s.n}-${L.id}`, step: s.n, L })));
+  const FELDER = ALLE.length * FARBIG.length;
 
-  // photos[licht] = { orig, canvas, ev, data };  obs[kugel][licht] = 'farbig' | 'schwarz';  refl[kugel] = ['rot', …]
+  // photos[slot] = { orig, data };  obs[kugel][licht] = 'farbig' | 'schwarz';  refl[kugel] = ['rot', …]
   const state = { group: '', photos: {}, obs: {}, refl: {} };
   const ui = { tiles: {}, obs: {}, chips: {} };
   let currentSlot = null;
@@ -288,13 +291,6 @@
     d.style.background = col;
     return d;
   };
-  const sunIcon = (px) => {
-    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', px); s.setAttribute('height', px); s.setAttribute('aria-hidden', 'true');
-    s.innerHTML = '<circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round">'
-      + [0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line x1="12" y1="2.5" x2="12" y2="5" transform="rotate(${a} 12 12)"/>`).join('') + '</g>';
-    return s;
-  };
   const camIcon = () => {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'cam'); s.setAttribute('aria-hidden', 'true');
@@ -303,50 +299,41 @@
   };
 
   /* ---------- Aufbau ---------- */
-  function makeTile(L) {
-    const wrap = el('div', { class: 'tile-wrap', 'data-slot': L.id });
+  function makeTile(slot) {
+    const L = slot.L;
+    const wrap = el('div', { class: 'tile-wrap', 'data-slot': slot.id });
     const cap = el('span', { class: 'tile-cap' }, dot(COL[L.id], L.id === 'weiss' ? 'weiss' : ''), L.name,
       L.zus ? el('span', { class: 'zus', text: '(' + L.zus + ')' }) : null);
     const tile = el('div', { class: 'tile' });
-    const canvas = el('canvas', { width: CW, height: CH, role: 'img', 'aria-label': `Foto bei ${L.name.toLowerCase()}` });
-    const take = el('button', { type: 'button', class: 'take', 'aria-label': `${L.name}: Foto aufnehmen` },
+    const canvas = el('canvas', { width: CW, height: CH, role: 'img', 'aria-label': `Schritt ${slot.step}, Foto bei ${L.name.toLowerCase()}` });
+    const take = el('button', { type: 'button', class: 'take', 'aria-label': `Schritt ${slot.step}, ${L.name}: Foto aufnehmen` },
       camIcon(), el('span', { class: 'take-cta', text: 'Foto aufnehmen' }));
-    take.addEventListener('click', () => pick(L.id, 'cam'));
+    take.addEventListener('click', () => pick(slot.id, 'cam'));
     tile.append(canvas, take);
-    const range = el('input', { type: 'range', min: '-1', max: '3', step: '0.25', value: '0', 'aria-label': `Helligkeit ${L.name}` });
-    range.addEventListener('input', () => setEV(L.id, parseFloat(range.value)));
-    const hell = el('div', { class: 'hell' }, sunIcon(14), range, sunIcon(22));
     const btn = el('button', { type: 'button', class: 'small-btn', text: 'aus Fotos wählen' });
-    btn.addEventListener('click', () => (state.photos[L.id] ? pick(L.id, 'cam') : pick(L.id, 'lib')));
-    wrap.append(cap, tile, el('div', { class: 'under' }, hell, btn));
-    ui.tiles[L.id] = { wrap, tile, canvas, btn, range };
+    btn.addEventListener('click', () => (state.photos[slot.id] ? pick(slot.id, 'cam') : pick(slot.id, 'lib')));
+    wrap.append(cap, tile, el('div', { class: 'under' }, btn));
+    ui.tiles[slot.id] = { wrap, tile, canvas, btn };
     return wrap;
   }
 
-  function kugelLabel(k) {
-    return el('span', { class: 'lab' }, dot(COL[k.id]), k.name);
-  }
+  const kugelLabel = (k) => el('span', { class: 'lab' }, dot(COL[k]), KUGEL[k]);
 
-  function buildObs() {
-    const t = $('obs');
+  function buildObs(s) {
+    const t = $('obs-' + s.n);
     t.append(el('colgroup', {}, el('col', { class: 'c-ball' }), el('col'), el('col'), el('col')));
     t.append(el('thead', {}, el('tr', {},
       el('th', { scope: 'col' }, el('span', { class: 'vh', text: 'Kugel' })),
       ...FARBIG.map((l) => el('th', { scope: 'col' }, el('span', { class: 'lab' }, dot(COL[l]), LNAME[l]))))));
     const body = el('tbody');
-    let baum = 0;
-    for (const k of KUGELN) {
-      if (k.baum !== baum) {
-        baum = k.baum;
-        body.append(el('tr', { class: 'grp' }, el('th', { colspan: '4', scope: 'rowgroup', text: 'Baum ' + baum })));
-      }
+    for (const k of s.kugeln) {
       const tr = el('tr', {}, el('th', { class: 'ball', scope: 'row' }, kugelLabel(k)));
-      ui.obs[k.id] = {};
+      ui.obs[k] = {};
       for (const l of FARBIG) {
         const b = el('button', { type: 'button', class: 'obs', 'data-v': '' },
           el('span', { class: 'c', 'aria-hidden': 'true' }), el('span', { class: 'w' }));
-        b.addEventListener('click', () => cycleObs(k.id, l));
-        ui.obs[k.id][l] = b;
+        b.addEventListener('click', () => cycleObs(k, l));
+        ui.obs[k][l] = b;
         tr.append(el('td', {}, b));
       }
       body.append(tr);
@@ -354,22 +341,17 @@
     t.append(body);
   }
 
-  function buildRefl() {
-    const t = $('refl');
+  function buildRefl(s) {
+    const t = $('refl-' + s.n);
     t.append(el('colgroup', {}, el('col', { class: 'c-ball' }), el('col')));
     const body = el('tbody');
-    let baum = 0;
-    for (const k of KUGELN) {
-      if (k.baum !== baum) {
-        baum = k.baum;
-        body.append(el('tr', { class: 'grp' }, el('th', { colspan: '2', scope: 'rowgroup', text: 'Baum ' + baum })));
-      }
-      const chips = el('div', { class: 'chips', role: 'group', 'aria-label': `${k.name}: zurückgeworfene Lichtfarben` });
-      ui.chips[k.id] = {};
+    for (const k of s.kugeln) {
+      const chips = el('div', { class: 'chips', role: 'group', 'aria-label': `${KUGEL[k]}: zurückgeworfene Lichtfarben` });
+      ui.chips[k] = {};
       for (const l of FARBIG) {
         const c = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, dot(COL[l]), NAME[l]);
-        c.addEventListener('click', () => toggleRefl(k.id, l));
-        ui.chips[k.id][l] = c;
+        c.addEventListener('click', () => toggleRefl(k, l));
+        ui.chips[k][l] = c;
         chips.append(c);
       }
       body.append(el('tr', {}, el('th', { class: 'ball', scope: 'row' }, kugelLabel(k)), el('td', {}, chips)));
@@ -378,10 +360,12 @@
   }
 
   function build() {
-    const f = $('fotos');
-    for (const L of LIGHTS) f.append(makeTile(L));
-    buildObs();
-    buildRefl();
+    for (const s of STEPS) {
+      const f = $('fotos-' + s.n);
+      for (const slot of SLOTS.filter((x) => x.step === s.n)) f.append(makeTile(slot));
+      buildObs(s);
+      buildRefl(s);
+    }
     $('group').addEventListener('input', (e) => { state.group = e.target.value.trim(); save(); });
     for (const inp of [$('cam'), $('lib')]) {
       inp.addEventListener('change', () => {
@@ -411,7 +395,7 @@
     img.onload = () => {
       const c = crop43(img);
       URL.revokeObjectURL(url);
-      state.photos[id] = makePhoto(c, 0, null);
+      state.photos[id] = { orig: c, data: null };
       renderTile(id); renderProgress(); save();
     };
     img.onerror = () => {
@@ -426,7 +410,6 @@
     c.width = CW; c.height = CH;
     return c;
   }
-  function ctx2d(c) { return c.getContext('2d', { willReadFrequently: true }); }
 
   // mittig auf 4 : 3 zuschneiden (ein hochkantes Foto verliert oben und unten etwas)
   function crop43(img) {
@@ -434,50 +417,8 @@
     let sw = w, sh = w * 3 / 4;
     if (sh > h) { sh = h; sw = h * 4 / 3; }
     const c = newCanvas();
-    ctx2d(c).drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, CW, CH);
+    c.getContext('2d').drawImage(img, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, CW, CH);
     return c;
-  }
-
-  // Helligkeit wie eine nachträgliche Belichtungskorrektur: im linearen Licht verstärken, dann zurück nach sRGB.
-  // Jeder Farbanteil läuft für sich bis 255 (ohne Abregelung) – so wie im Kamerabild vor dem Auslösen.
-  const lutCache = {};
-  function lutFor(ev) {
-    if (lutCache[ev]) return lutCache[ev];
-    const g = Math.pow(2, ev), lut = new Uint8ClampedArray(256);
-    for (let v = 0; v < 256; v++) {
-      const c = v / 255;
-      const lin = Math.min(1, (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)) * g);
-      lut[v] = Math.round((lin <= 0.0031308 ? lin * 12.92 : 1.055 * Math.pow(lin, 1 / 2.4) - 0.055) * 255);
-    }
-    return (lutCache[ev] = lut);
-  }
-  function applyEV(p) {
-    const ctx = ctx2d(p.canvas);
-    if (!p.ev) { ctx.drawImage(p.orig, 0, 0); return; }
-    const img = ctx2d(p.orig).getImageData(0, 0, CW, CH), d = img.data, lut = lutFor(p.ev);
-    for (let i = 0; i < d.length; i += 4) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
-    ctx.putImageData(img, 0, 0);
-  }
-  function makePhoto(orig, ev, data) {
-    const p = { orig, canvas: newCanvas(), ev: ev || 0, data: data || null };
-    applyEV(p);
-    return p;
-  }
-
-  // Reglerbewegungen zusammenfassen: höchstens einmal pro Bildschirmbild neu rechnen
-  const pending = {};
-  function setEV(id, value) {
-    const p = state.photos[id];
-    if (!p) return;
-    p.ev = value;
-    if (pending[id]) return;
-    pending[id] = requestAnimationFrame(() => {
-      pending[id] = 0;
-      const q = state.photos[id];
-      if (!q) return;
-      applyEV(q);
-      renderTile(id); save();
-    });
   }
 
   /* ---------- Beobachtung und Auswertung ---------- */
@@ -500,38 +441,32 @@
     const t = ui.tiles[id], p = state.photos[id];
     t.tile.classList.toggle('filled', !!p);
     t.wrap.classList.toggle('has', !!p);
-    if (p) {
-      ctx2d(t.canvas).drawImage(p.canvas, 0, 0);
-      t.btn.textContent = 'neu aufnehmen';
-      t.range.value = p.ev;
-    } else {
-      t.btn.textContent = 'aus Fotos wählen';
-      t.range.value = 0;
-    }
+    if (p) t.canvas.getContext('2d').drawImage(p.orig, 0, 0);
+    t.btn.textContent = p ? 'neu aufnehmen' : 'aus Fotos wählen';
   }
   function renderObs() {
-    for (const k of KUGELN) {
+    for (const k of ALLE) {
       for (const l of FARBIG) {
-        const b = ui.obs[k.id][l], v = (state.obs[k.id] || {})[l] || '';
+        const b = ui.obs[k][l], v = (state.obs[k] || {})[l] || '';
         b.dataset.v = v;
         b.querySelector('.c').style.background = v === 'farbig' ? COL[l] : '';
         b.querySelector('.c').style.borderColor = v === 'farbig' ? COL[l] : '';
         b.querySelector('.w').textContent = v === 'farbig' ? WORT[l] : v === 'schwarz' ? 'schwarz' : '–';
-        b.setAttribute('aria-label', `${k.name} im ${IM[l]} Licht: ${v === 'farbig' ? WORT[l] : v === 'schwarz' ? 'schwarz' : 'noch offen'}`);
+        b.setAttribute('aria-label', `${KUGEL[k]} im ${IM[l]} Licht: ${v === 'farbig' ? WORT[l] : v === 'schwarz' ? 'schwarz' : 'noch offen'}`);
       }
     }
   }
   function renderRefl() {
-    for (const k of KUGELN) {
-      const sel = state.refl[k.id] || [];
-      for (const l of FARBIG) ui.chips[k.id][l].setAttribute('aria-pressed', sel.includes(l) ? 'true' : 'false');
+    for (const k of ALLE) {
+      const sel = state.refl[k] || [];
+      for (const l of FARBIG) ui.chips[k][l].setAttribute('aria-pressed', sel.includes(l) ? 'true' : 'false');
     }
   }
-  const filledCount = () => KUGELN.reduce((n, k) => n + FARBIG.filter((l) => (state.obs[k.id] || {})[l]).length, 0);
+  const filledCount = () => ALLE.reduce((n, k) => n + FARBIG.filter((l) => (state.obs[k] || {})[l]).length, 0);
   function renderProgress() {
-    const n = LIGHTS.filter((L) => state.photos[L.id]).length, m = filledCount();
-    $('progress').innerHTML = `<span class="pl">${n} von ${LIGHTS.length} Fotos, ${m} von ${FELDER} Feldern</span>`
-      + `<span class="ps">${n}/${LIGHTS.length} Fotos, ${m}/${FELDER}</span>`;
+    const n = SLOTS.filter((s) => state.photos[s.id]).length, m = filledCount();
+    $('progress').innerHTML = `<span class="pl">${n} von ${SLOTS.length} Fotos, ${m} von ${FELDER} Feldern</span>`
+      + `<span class="ps">${n}/${SLOTS.length} Fotos, ${m}/${FELDER}</span>`;
   }
 
   let toastTimer;
@@ -543,31 +478,40 @@
   }
 
   /* ---------- Speichern auf dem Tablet (übersteht ein Neuladen der Seite) ---------- */
-  let saveTimer;
+  let saveTimer, warnedFull = false;
   function save() { clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 300); }
   function doSave() {
+    const base = { group: state.group, obs: state.obs, refl: state.refl };
     try {
       const photos = {};
       for (const [id, p] of Object.entries(state.photos)) {
         if (!p.data) p.data = p.orig.toDataURL('image/jpeg', 0.85);
-        photos[id] = { img: p.data, ev: p.ev };
+        photos[id] = { img: p.data };
       }
-      localStorage.setItem(STORE, JSON.stringify({ group: state.group, photos, obs: state.obs, refl: state.refl }));
-    } catch (e) { /* Speicher nicht verfügbar – die App läuft trotzdem */ }
+      localStorage.setItem(STORE, JSON.stringify({ ...base, photos }));
+    } catch (e) {
+      // Speicher voll oder gesperrt: wenigstens Gruppe und Tabellen sichern, die App läuft trotzdem weiter
+      try { localStorage.setItem(STORE, JSON.stringify({ ...base, photos: {} })); } catch (e2) { /* egal */ }
+      if (!warnedFull) {
+        warnedFull = true;
+        toast('Die Fotos können auf diesem iPad nicht gespeichert werden. Lasst die Seite offen, bis ihr das Bild erstellt habt.');
+      }
+    }
   }
   function restore() {
+    try { localStorage.removeItem('gegenstaende-v1'); } catch (e) { /* Daten der alten Version mit Regler aufräumen */ }
     let data = null;
     try { data = JSON.parse(localStorage.getItem(STORE) || 'null'); } catch (e) { data = null; }
     if (!data) return;
     state.group = data.group || '';
     $('group').value = state.group;
     const ok = (v) => v === 'farbig' || v === 'schwarz';
-    for (const k of KUGELN) {
-      const o = (data.obs || {})[k.id] || {};
-      state.obs[k.id] = {};
-      for (const l of FARBIG) if (ok(o[l])) state.obs[k.id][l] = o[l];
-      const r = (data.refl || {})[k.id];
-      state.refl[k.id] = Array.isArray(r) ? FARBIG.filter((l) => r.includes(l)) : [];
+    for (const k of ALLE) {
+      const o = (data.obs || {})[k] || {};
+      state.obs[k] = {};
+      for (const l of FARBIG) if (ok(o[l])) state.obs[k][l] = o[l];
+      const r = (data.refl || {})[k];
+      state.refl[k] = Array.isArray(r) ? FARBIG.filter((l) => r.includes(l)) : [];
     }
     renderObs(); renderRefl(); renderProgress();
     for (const [id, p] of Object.entries(data.photos || {})) {
@@ -575,8 +519,8 @@
       const img = new Image();
       img.onload = () => {
         const c = newCanvas();
-        ctx2d(c).drawImage(img, 0, 0, CW, CH);
-        state.photos[id] = makePhoto(c, p.ev || 0, p.img);
+        c.getContext('2d').drawImage(img, 0, 0, CW, CH);
+        state.photos[id] = { orig: c, data: p.img };
         renderTile(id); renderProgress();
       };
       img.src = p.img;
@@ -587,7 +531,7 @@
     state.group = ''; state.photos = {}; state.obs = {}; state.refl = {};
     try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
     $('group').value = '';
-    for (const L of LIGHTS) renderTile(L.id);
+    for (const s of SLOTS) renderTile(s.id);
     renderObs(); renderRefl(); renderProgress();
   }
 
@@ -610,7 +554,9 @@
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke(); }
   }
-  // Punkt + Wort, zusammen waagrecht um cx zentriert (align 'center') oder ab x linksbündig (align 'left')
+  // Grundlinie so, dass die Großbuchstaben senkrecht mittig auf y stehen
+  const mitte = (f, y) => y + parseFloat(/([\d.]+)px/.exec(f)[1]) * 0.35;
+  // Punkt + Wort, zusammen waagrecht um x zentriert (align 'center') oder ab x linksbündig (align 'left')
   function dotWord(ctx, x, y, r, fill, stroke, word, wordCol, f, align, dashed) {
     ctx.font = f;
     const gap = r * 0.7, tw = ctx.measureText(word).width, total = 2 * r + gap + tw;
@@ -619,19 +565,17 @@
     circle(ctx, x0 + r, y, r, fill, stroke);
     ctx.setLineDash([]);
     ctx.fillStyle = wordCol; ctx.textAlign = 'left';
-    ctx.fillText(word, x0 + 2 * r + gap, y + r * 0.45);
+    ctx.fillText(word, x0 + 2 * r + gap, mitte(f, y));
     return x0 + total;
   }
 
   function buildImage() {
-    const W = 1600, P = 80, GAP = 40;
-    const FW = (W - 2 * P - GAP) / 2, FH = FW * 3 / 4;     // Fotos 700 × 525
-    const CAP = 58, HEAD = 250;
-    const hasRefl = KUGELN.some((k) => (state.refl[k.id] || []).length);
-    const TITLE = 120, TH = 72, GR = 58, RH = 84;
-    const photosH = 2 * (CAP + FH) + GAP;
-    const tableH = TITLE + TH + 2 * GR + KUGELN.length * RH;
-    const H = HEAD + photosH + 80 + tableH + 60;
+    const W = 1600, P = 80, G = 24;
+    const FW = (W - 2 * P - 3 * G) / 4, FH = FW * 3 / 4;      // vier Fotos nebeneinander, je 342 × 256
+    const HEAD = 250, STEPH = 70, CAP = 46, TH = 64, RH = 80;
+    const hasRefl = ALLE.some((k) => (state.refl[k] || []).length);
+    const partH = STEPH + CAP + FH + 46 + TH + 3 * RH + 64;
+    const H = HEAD + STEPS.length * partH;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
     const ctx = c.getContext('2d');
@@ -647,80 +591,77 @@
     ctx.fillText(new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), W - P, 182);
     ctx.fillStyle = LINE; ctx.fillRect(P, 214, W - 2 * P, 2);
 
-    // Fotos 2 × 2
-    LIGHTS.forEach((L, i) => {
-      const x = P + (i % 2) * (FW + GAP), y = HEAD + Math.floor(i / 2) * (CAP + FH + GAP);
-      dotWord(ctx, x, y + 30, 14, COL[L.id], L.id === 'weiss' ? '#8b919b' : null, L.name, INK, font(600, 34), 'left');
-      const p = state.photos[L.id];
-      ctx.save();
-      roundRect(ctx, x, y + CAP, FW, FH, 18);
-      ctx.clip();
-      if (p) {
-        ctx.drawImage(p.canvas, x, y + CAP, FW, FH);
-      } else {
-        ctx.fillStyle = '#eef0f2'; ctx.fillRect(x, y + CAP, FW, FH);
-        ctx.fillStyle = '#8a919c'; ctx.font = font(500, 30); ctx.textAlign = 'center';
-        ctx.fillText('kein Foto', x + FW / 2, y + CAP + FH / 2 + 10);
-      }
-      ctx.restore();
-    });
-
-    // Tabelle
-    let y = HEAD + photosH + 80;
-    ctx.fillStyle = LINE; ctx.fillRect(P, y - 30, W - 2 * P, 2);
-    ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 44);
-    ctx.fillText('Eure Beobachtung', P, y + 44);
-    y += TITLE;
     const widths = hasRefl ? [300, 270, 270, 270, 330] : [390, 350, 350, 350];
     const xs = [P];
     for (const w of widths) xs.push(xs[xs.length - 1] + w);
     const mid = (i) => (xs[i] + xs[i + 1]) / 2;
 
-    // Kopfzeile
-    ctx.font = font(600, 30);
-    FARBIG.forEach((l, i) => dotWord(ctx, mid(i + 1), y + 40, 13, COL[l], null, LNAME[l], MUTED, font(600, 30), 'center'));
-    if (hasRefl) { ctx.fillStyle = MUTED; ctx.textAlign = 'center'; ctx.font = font(600, 30); ctx.fillText('wirft zurück', mid(4), y + 46); }
-    y += TH;
-    ctx.fillStyle = LINE; ctx.fillRect(P, y - 4, W - 2 * P, 2);
+    let y = HEAD;
+    STEPS.forEach((s, si) => {
+      if (si) { ctx.fillStyle = LINE; ctx.fillRect(P, y - 26, W - 2 * P, 2); }
+      ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.font = font(600, 40);
+      ctx.fillText(s.bild, P, y + 44);
+      y += STEPH;
 
-    let baum = 0;
-    for (const k of KUGELN) {
-      if (k.baum !== baum) {
-        baum = k.baum;
-        ctx.fillStyle = MUTED; ctx.textAlign = 'left'; ctx.font = font(600, 28);
-        ctx.fillText('Baum ' + baum, P, y + 40);
-        y += GR;
-      }
-      const cy = y + RH / 2;
-      dotWord(ctx, P, cy, 16, COL[k.id], 'rgba(0,0,0,.18)', k.name, INK, font(600, 36), 'left');
-      FARBIG.forEach((l, i) => {
-        const v = (state.obs[k.id] || {})[l];
-        if (v === 'farbig') dotWord(ctx, mid(i + 1), cy, 22, COL[l], 'rgba(0,0,0,.18)', WORT[l], INK, font(500, 32), 'center');
-        else if (v === 'schwarz') dotWord(ctx, mid(i + 1), cy, 22, '#111317', null, 'schwarz', INK, font(500, 32), 'center');
-        else dotWord(ctx, mid(i + 1), cy, 22, null, '#b5bac2', '?', '#9aa0a8', font(500, 32), 'center', true);
-      });
-      if (hasRefl) {
-        const sel = state.refl[k.id] || [];
-        if (!sel.length) {
-          ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(500, 32); ctx.fillText('–', mid(4), cy + 11);
+      // vier Fotos nebeneinander
+      LIGHTS.forEach((L, i) => {
+        const x = P + i * (FW + G);
+        dotWord(ctx, x, y + 20, 11, COL[L.id], L.id === 'weiss' ? '#8b919b' : null, L.name, INK, font(600, 27), 'left');
+        const p = state.photos[`${s.n}-${L.id}`];
+        ctx.save();
+        roundRect(ctx, x, y + CAP, FW, FH, 14);
+        ctx.clip();
+        if (p) {
+          ctx.drawImage(p.orig, x, y + CAP, FW, FH);
         } else {
-          // Punkte + Namen nebeneinander, als Gruppe zentriert
-          ctx.font = font(500, 30);
-          const parts = sel.map((l) => ({ l, w: 26 + 8 + ctx.measureText(NAME[l]).width }));
-          const total = parts.reduce((s, q) => s + q.w, 0) + 18 * (parts.length - 1);
-          let x = mid(4) - total / 2;
-          for (const q of parts) { dotWord(ctx, x, cy, 13, COL[q.l], null, NAME[q.l], INK, font(500, 30), 'left'); x += q.w + 18; }
+          ctx.fillStyle = '#eef0f2'; ctx.fillRect(x, y + CAP, FW, FH);
+          ctx.fillStyle = '#8a919c'; ctx.font = font(500, 26); ctx.textAlign = 'center';
+          ctx.fillText('kein Foto', x + FW / 2, y + CAP + FH / 2 + 9);
         }
+        ctx.restore();
+      });
+      y += CAP + FH + 46;
+
+      // Tabelle dieses Schritts
+      FARBIG.forEach((l, i) => dotWord(ctx, mid(i + 1), y + 36, 12, COL[l], null, LNAME[l], MUTED, font(600, 28), 'center'));
+      if (hasRefl) { ctx.fillStyle = MUTED; ctx.textAlign = 'center'; ctx.font = font(600, 28); ctx.fillText('wirft zurück', mid(4), mitte(font(600, 28), y + 36)); }
+      y += TH;
+      ctx.fillStyle = LINE; ctx.fillRect(P, y - 4, W - 2 * P, 2);
+      for (const k of s.kugeln) {
+        const cy = y + RH / 2;
+        dotWord(ctx, P, cy, 16, COL[k], 'rgba(0,0,0,.18)', KUGEL[k], INK, font(600, 36), 'left');
+        FARBIG.forEach((l, i) => {
+          const v = (state.obs[k] || {})[l];
+          if (v === 'farbig') dotWord(ctx, mid(i + 1), cy, 22, COL[l], 'rgba(0,0,0,.18)', WORT[l], INK, font(500, 32), 'center');
+          else if (v === 'schwarz') dotWord(ctx, mid(i + 1), cy, 22, '#111317', null, 'schwarz', INK, font(500, 32), 'center');
+          else dotWord(ctx, mid(i + 1), cy, 22, null, '#b5bac2', '?', '#9aa0a8', font(500, 32), 'center', true);
+        });
+        if (hasRefl) {
+          const sel = state.refl[k] || [];
+          if (!sel.length) {
+            ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(500, 32); ctx.fillText('–', mid(4), cy + 11);
+          } else {
+            ctx.font = font(500, 30);
+            const parts = sel.map((l) => ({ l, w: 26 + 8 + ctx.measureText(NAME[l]).width }));
+            const total = parts.reduce((sum, q) => sum + q.w, 0) + 18 * (parts.length - 1);
+            let x = mid(4) - total / 2;
+            for (const q of parts) { dotWord(ctx, x, cy, 13, COL[q.l], null, NAME[q.l], INK, font(500, 30), 'left'); x += q.w + 18; }
+          }
+        }
+        y += RH;
+        ctx.fillStyle = '#eef0f2'; ctx.fillRect(P, y - 1, W - 2 * P, 1.5);
       }
-      y += RH;
-      ctx.fillStyle = '#eef0f2'; ctx.fillRect(P, y - 1, W - 2 * P, 1.5);
-    }
+      y += 64;
+    });
     return c;
   }
 
   let current = null;
   function makeImage() {
-    const fehlendeFotos = LIGHTS.filter((L) => !state.photos[L.id]).map((L) => L.name);
+    const fehlend = STEPS.map((s) => {
+      const f = LIGHTS.filter((L) => !state.photos[`${s.n}-${L.id}`]).map((L) => L.name);
+      return f.length ? `Schritt ${s.n} (${f.join(', ')})` : '';
+    }).filter(Boolean);
     const offen = FELDER - filledCount();
     const c = buildImage();
     c.toBlob((blob) => {
@@ -737,8 +678,8 @@
       const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
       $('share').hidden = !canShare;
       const hinweise = [];
-      if (fehlendeFotos.length) hinweise.push('Es fehlen noch Fotos: ' + fehlendeFotos.join(', ') + '.');
-      if (offen) hinweise.push(offen === 1 ? 'In der Tabelle ist noch 1 Feld offen.' : `In der Tabelle sind noch ${offen} Felder offen.`);
+      if (fehlend.length) hinweise.push('Es fehlen noch Fotos: ' + fehlend.join(', ') + '.');
+      if (offen) hinweise.push(offen === 1 ? 'In den Tabellen ist noch 1 Feld offen.' : `In den Tabellen sind noch ${offen} Felder offen.`);
       const warn = $('missing');
       warn.hidden = !hinweise.length;
       warn.textContent = hinweise.join(' ');
@@ -763,7 +704,7 @@
   }
 
   build();
-  for (const L of LIGHTS) renderTile(L.id);
+  for (const s of SLOTS) renderTile(s.id);
   renderObs(); renderRefl(); renderProgress();
   restore();
 })();
