@@ -125,14 +125,6 @@
   .obs .w { font-weight: 600; }
   .obs[data-v=""] .w { color: #6f7680; font-weight: 400; }
 
-  /* Auswertung: welche Lichtfarben werden zurückgeworfen? */
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
-    background: transparent; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px 6px 12px;
-  }
-  .chip[aria-pressed="true"] { background: var(--wall); color: var(--ink); border-color: var(--wall); font-weight: 600; }
-
   @media (max-width: 720px) {
     h1 { font-size: 32px; }
     .fotos { grid-template-columns: minmax(0, 1fr); }
@@ -143,7 +135,6 @@
     thead th { font-size: 13px; }
     thead th .lab { flex-direction: column; align-items: flex-start; gap: 3px; }
     th.ball { font-size: 15px; }
-    .chip { padding: 6px 12px 6px 10px; }
     .take-cta { font-size: 13px; }
   }
 
@@ -188,9 +179,6 @@
     .bar .quiet { font-size: 14px; padding: 10px 2px; margin-left: auto; }
     .primary { padding: 11px 18px; font-size: 17px; }
     .bar button { white-space: nowrap; }
-    .chips { gap: 6px; }
-    .chip { padding: 6px 11px; min-height: 40px; font-size: 15px; }
-    .chip .dot { display: none; }
   }
 </style>
 </head>
@@ -198,7 +186,7 @@
 <div class="wrap">
   <header class="head">
     <h1>Beleuchtete Gegenstände</h1>
-    <p class="lead">Untersucht zuerst den Baum mit der roten, grünen und blauen Kugel. Danach stellt ihr den zweiten Baum dazu. Zum Schluss erstellt ihr aus euren Fotos und Einträgen ein Bild.</p>
+    <p class="lead">Untersucht zuerst den Baum mit der roten, grünen und blauen Kugel. Danach untersucht ihr den zweiten Baum allein. Zum Schluss erstellt ihr aus euren Fotos und Einträgen ein Bild.</p>
   </header>
 
   <div class="group">
@@ -213,21 +201,15 @@
     <h3 id="h-obs-1">Wie sehen die Kugeln aus?</h3>
     <p class="hint">Schaut dafür mit dem Auge in die Box, nicht nur auf das Foto. Tippt auf ein Feld und wählt die Farbe, die ihr seht.</p>
     <table id="obs-1" aria-labelledby="h-obs-1"></table>
-    <h3 id="h-refl-1">Welches Licht werfen die Kugeln zurück?</h3>
-    <p class="hint">Wählt für jede Kugel alle Lichtfarben aus, die sie zurückwirft.</p>
-    <table id="refl-1" aria-labelledby="h-refl-1"></table>
   </section>
 
   <section class="step" aria-labelledby="h-s2">
-    <h2 id="h-s2">Schritt 2: Baum mit Cyan, Magenta und Gelb dazustellen</h2>
-    <p class="hint">Stellt den zweiten Baum neben den ersten, schließt den Deckel wieder und macht die vier Fotos noch einmal.</p>
+    <h2 id="h-s2">Schritt 2: Baum mit Cyan, Magenta und Gelb</h2>
+    <p class="hint">Nehmt den ersten Baum heraus und stellt den zweiten Baum an dieselbe Stelle. Schließt den Deckel wieder und macht die vier Fotos noch einmal.</p>
     <div class="fotos" id="fotos-2"></div>
     <h3 id="h-obs-2">Wie sehen die neuen Kugeln aus?</h3>
     <p class="hint">Tippt wieder auf ein Feld und wählt die Farbe, die ihr seht.</p>
     <table id="obs-2" aria-labelledby="h-obs-2"></table>
-    <h3 id="h-refl-2">Welches Licht werfen die neuen Kugeln zurück?</h3>
-    <p class="hint">Wählt wieder alle Lichtfarben aus, die die Kugel zurückwirft.</p>
-    <table id="refl-2" aria-labelledby="h-refl-2"></table>
   </section>
 </div>
 
@@ -290,20 +272,21 @@
   const FARBEN = ['rot', 'gruen', 'blau', 'gelb', 'cyan', 'magenta', 'schwarz'];
   const FWORT = { rot: 'rot', gruen: 'grün', blau: 'blau', gelb: 'gelb', cyan: 'cyan', magenta: 'magenta', schwarz: 'schwarz' };
   const SCHWARZ = '#111317';
-  // Schritt 1: nur der Baum mit den Grundfarben. Schritt 2: der zweite Baum kommt dazu.
+  // Schritt 1: nur der Baum mit den Grundfarben. Schritt 2: nur der zweite Baum (allein, damit nicht direkt verglichen wird).
   // Reihenfolge in Schritt 2: jede Mischfarbe steht in der Zeile ihrer Gegenfarbe aus Schritt 1
   // (Cyan ↔ Rot, Magenta ↔ Grün, Gelb ↔ Blau) – die Tabellen zeigen dann genau das Gegenteil voneinander.
   const STEPS = [
     { n: 1, bild: 'Schritt 1: Baum mit Rot, Grün und Blau', kugeln: ['rot', 'gruen', 'blau'] },
-    { n: 2, bild: 'Schritt 2: Baum mit Cyan, Magenta und Gelb dazugestellt', kugeln: ['cyan', 'magenta', 'gelb'] },
+    { n: 2, bild: 'Schritt 2: Baum mit Cyan, Magenta und Gelb', kugeln: ['cyan', 'magenta', 'gelb'] },
   ];
   const ALLE = STEPS.flatMap((s) => s.kugeln);
   const SLOTS = STEPS.flatMap((s) => LIGHTS.map((L) => ({ id: `${s.n}-${L.id}`, step: s.n, L })));
   const FELDER = ALLE.length * FARBIG.length;
 
-  // photos[slot] = { orig, data };  obs[kugel][licht] = eine der FARBEN;  refl[kugel] = ['rot', …]
-  const state = { group: '', photos: {}, obs: {}, refl: {} };
-  const ui = { tiles: {}, obs: {}, chips: {}, opts: {} };
+  // photos[slot] = { orig, data };  obs[kugel][licht] = eine der FARBEN
+  // Welches Licht eine Kugel zurückwirft, fragt die App bewusst nicht ab: Die Deutung entsteht im Unterrichtsgespräch.
+  const state = { group: '', photos: {}, obs: {} };
+  const ui = { tiles: {}, obs: {}, opts: {} };
   let currentSlot = null;
   let offen = null;            // gerade geöffnetes Feld: { k, l }
 
@@ -373,30 +356,11 @@
     t.append(body);
   }
 
-  function buildRefl(s) {
-    const t = $('refl-' + s.n);
-    t.append(el('colgroup', {}, el('col', { class: 'c-ball' }), el('col')));
-    const body = el('tbody');
-    for (const k of s.kugeln) {
-      const chips = el('div', { class: 'chips', role: 'group', 'aria-label': `${KUGEL[k]}: zurückgeworfene Lichtfarben` });
-      ui.chips[k] = {};
-      for (const l of FARBIG) {
-        const c = el('button', { type: 'button', class: 'chip', 'aria-pressed': 'false' }, dot(COL[l]), NAME[l]);
-        c.addEventListener('click', () => toggleRefl(k, l));
-        ui.chips[k][l] = c;
-        chips.append(c);
-      }
-      body.append(el('tr', {}, el('th', { class: 'ball', scope: 'row' }, kugelLabel(k)), el('td', {}, chips)));
-    }
-    t.append(body);
-  }
-
   function build() {
     for (const s of STEPS) {
       const f = $('fotos-' + s.n);
       for (const slot of SLOTS.filter((x) => x.step === s.n)) f.append(makeTile(slot));
       buildObs(s);
-      buildRefl(s);
     }
     $('group').addEventListener('input', (e) => { state.group = e.target.value.trim(); save(); });
     for (const inp of [$('cam'), $('lib')]) {
@@ -508,12 +472,6 @@
     renderObs(); renderProgress(); save();
     closePicker(true);
   }
-  function toggleRefl(k, l) {
-    const set = new Set(state.refl[k] || []);
-    if (set.has(l)) set.delete(l); else set.add(l);
-    state.refl[k] = FARBIG.filter((x) => set.has(x));
-    renderRefl(); save();
-  }
 
   /* ---------- Anzeige ---------- */
   function renderTile(id) {
@@ -536,12 +494,6 @@
       }
     }
   }
-  function renderRefl() {
-    for (const k of ALLE) {
-      const sel = state.refl[k] || [];
-      for (const l of FARBIG) ui.chips[k][l].setAttribute('aria-pressed', sel.includes(l) ? 'true' : 'false');
-    }
-  }
   const filledCount = () => ALLE.reduce((n, k) => n + FARBIG.filter((l) => (state.obs[k] || {})[l]).length, 0);
   function renderProgress() {
     const n = SLOTS.filter((s) => state.photos[s.id]).length, m = filledCount();
@@ -561,7 +513,7 @@
   let saveTimer, warnedFull = false;
   function save() { clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 300); }
   function doSave() {
-    const base = { group: state.group, obs: state.obs, refl: state.refl };
+    const base = { group: state.group, obs: state.obs };
     try {
       const photos = {};
       for (const [id, p] of Object.entries(state.photos)) {
@@ -592,10 +544,8 @@
         const v = o[l] === 'farbig' ? l : o[l];         // alte Einträge: „farbig“ hieß „in der Lichtfarbe“
         if (FARBEN.includes(v)) state.obs[k][l] = v;
       }
-      const r = (data.refl || {})[k];
-      state.refl[k] = Array.isArray(r) ? FARBIG.filter((l) => r.includes(l)) : [];
     }
-    renderObs(); renderRefl(); renderProgress();
+    renderObs(); renderProgress();
     for (const [id, p] of Object.entries(data.photos || {})) {
       if (!ui.tiles[id] || !p || !p.img) continue;
       const img = new Image();
@@ -611,11 +561,11 @@
   function resetAll() {
     if (!window.confirm('Alle Fotos und Eingaben löschen?')) return;
     closePicker(false);
-    state.group = ''; state.photos = {}; state.obs = {}; state.refl = {};
+    state.group = ''; state.photos = {}; state.obs = {};
     try { localStorage.removeItem(STORE); } catch (e) { /* egal */ }
     $('group').value = '';
     for (const s of SLOTS) renderTile(s.id);
-    renderObs(); renderRefl(); renderProgress();
+    renderObs(); renderProgress();
   }
 
   /* ---------- Bild erstellen ---------- */
@@ -656,7 +606,6 @@
     const W = 1600, P = 80, G = 24;
     const FW = (W - 2 * P - 3 * G) / 4, FH = FW * 3 / 4;      // vier Fotos nebeneinander, je 342 × 256
     const HEAD = 250, STEPH = 70, CAP = 46, TH = 64, RH = 80;
-    const hasRefl = ALLE.some((k) => (state.refl[k] || []).length);
     const partH = STEPH + CAP + FH + 46 + TH + 3 * RH + 64;
     const H = HEAD + STEPS.length * partH;
     const c = document.createElement('canvas');
@@ -674,7 +623,7 @@
     ctx.fillText(new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), W - P, 182);
     ctx.fillStyle = LINE; ctx.fillRect(P, 214, W - 2 * P, 2);
 
-    const widths = hasRefl ? [300, 270, 270, 270, 330] : [390, 350, 350, 350];
+    const widths = [390, 350, 350, 350];
     const xs = [P];
     for (const w of widths) xs.push(xs[xs.length - 1] + w);
     const mid = (i) => (xs[i] + xs[i + 1]) / 2;
@@ -707,7 +656,6 @@
 
       // Tabelle dieses Schritts
       FARBIG.forEach((l, i) => dotWord(ctx, mid(i + 1), y + 36, 12, COL[l], null, LNAME[l], MUTED, font(600, 28), 'center'));
-      if (hasRefl) { ctx.fillStyle = MUTED; ctx.textAlign = 'center'; ctx.font = font(600, 28); ctx.fillText('wirft zurück', mid(4), mitte(font(600, 28), y + 36)); }
       y += TH;
       ctx.fillStyle = LINE; ctx.fillRect(P, y - 4, W - 2 * P, 2);
       for (const k of s.kugeln) {
@@ -719,18 +667,6 @@
           else if (v) dotWord(ctx, mid(i + 1), cy, 22, COL[v], 'rgba(0,0,0,.18)', FWORT[v], INK, font(500, 32), 'center');
           else dotWord(ctx, mid(i + 1), cy, 22, null, '#b5bac2', '?', '#9aa0a8', font(500, 32), 'center', true);
         });
-        if (hasRefl) {
-          const sel = state.refl[k] || [];
-          if (!sel.length) {
-            ctx.fillStyle = '#9aa0a8'; ctx.textAlign = 'center'; ctx.font = font(500, 32); ctx.fillText('–', mid(4), cy + 11);
-          } else {
-            ctx.font = font(500, 30);
-            const parts = sel.map((l) => ({ l, w: 26 + 8 + ctx.measureText(NAME[l]).width }));
-            const total = parts.reduce((sum, q) => sum + q.w, 0) + 18 * (parts.length - 1);
-            let x = mid(4) - total / 2;
-            for (const q of parts) { dotWord(ctx, x, cy, 13, COL[q.l], null, NAME[q.l], INK, font(500, 30), 'left'); x += q.w + 18; }
-          }
-        }
         y += RH;
         ctx.fillStyle = '#eef0f2'; ctx.fillRect(P, y - 1, W - 2 * P, 1.5);
       }
@@ -788,7 +724,7 @@
 
   build();
   for (const s of SLOTS) renderTile(s.id);
-  renderObs(); renderRefl(); renderProgress();
+  renderObs(); renderProgress();
   restore();
 })();
 </script>
